@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>B.O.O.K.-OS // 長衫客書坊 BIBLIO-CORE</title>
+  <title>長衫客書坊 // ARCHIVE CASE · 1926</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
 
@@ -16,21 +16,24 @@
       theme: {
         extend: {
           colors: {
-            arc: {
-              cyan: '#00f0ff',
-              dimcyan: '#00a8b3',
-              dark: '#030a13',
-              deep: '#01050a',
-              panel: 'rgba(4, 18, 32, 0.85)',
-              border: 'rgba(0, 240, 255, 0.38)',
-              gold: '#ffd000',
-              crimson: '#ff2a4b'
+            badger: {
+              dark: '#161311',
+              leather: '#231E1A',
+              panel: 'rgba(35, 30, 26, 0.92)',
+              gold: '#EAB308',
+              honey: '#F59E0B',
+              brass: '#B45309',
+              parchment: '#F5EFE6',
+              parchmentDark: '#E6DEC8',
+              moss: '#10B981',
+              forest: '#3F6212',
+              border: 'rgba(234, 179, 8, 0.38)'
             }
           },
           fontFamily: {
-            hud: ['"Orbitron"', 'monospace'],
-            tech: ['"Rajdhani"', '"Noto Sans TC"', 'sans-serif'],
-            serif: ['"Noto Serif TC"', 'serif']
+            display: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
           }
         }
       }
@@ -38,1187 +41,627 @@
   </script>
   <style>
     body {
-      background: radial-gradient(circle at 50% 38%, #061d33 0%, #020811 55%, #010307 100%);
-      font-family: 'Rajdhani', 'Noto Sans TC', sans-serif;
-      color: #b8e2f2;
+      background: radial-gradient(circle at 50% 35%, #2c241d 0%, #171310 60%, #0d0a08 100%);
+      font-family: 'Noto Sans TC', sans-serif;
+      color: #F5EFE6;
       overflow-x: hidden;
       min-height: 100vh;
     }
-    .hud-font { font-family: 'Orbitron', monospace; }
-    .scanline {
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 240, 255, 0.03) 50%),
-                  linear-gradient(90deg, rgba(255, 0, 0, 0.015), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.015));
-      background-size: 100% 3px, 6px 100%;
-      pointer-events: none;
+    .font-cinzel { font-family: 'Cinzel', 'Noto Serif TC', serif; }
+    .font-serif-tc { font-family: 'Noto Serif TC', serif; }
+
+    /* 羊皮紙與黃銅質感 */
+    .brass-glow {
+      box-shadow: 0 0 28px rgba(234, 179, 8, 0.22), inset 0 0 18px rgba(234, 179, 8, 0.08);
     }
-    .glow-cyan {
-      text-shadow: 0 0 8px rgba(0, 240, 255, 0.75), 0 0 22px rgba(0, 240, 255, 0.45);
+    .gold-text-glow {
+      text-shadow: 0 0 10px rgba(234, 179, 8, 0.65), 0 0 24px rgba(217, 119, 6, 0.35);
     }
-    .glow-gold {
-      text-shadow: 0 0 8px rgba(255, 208, 0, 0.75), 0 0 18px rgba(255, 208, 0, 0.35);
+    .parchment-card {
+      background: linear-gradient(145deg, #F7F2E7 0%, #EDE4D0 100%);
+      color: #26201A;
+      border: 1px solid #C8B896;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
-    .box-glow {
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.18), inset 0 0 16px rgba(0, 240, 255, 0.08);
-    }
-    .hud-corner {
+    .leather-corner {
       position: relative;
     }
-    .hud-corner::before {
-      content: ''; position: absolute; top: -1px; left: -1px; width: 12px; height: 12px;
-      border-top: 2px solid #00f0ff; border-left: 2px solid #00f0ff;
+    .leather-corner::before {
+      content: ''; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px;
+      border-top: 2px solid #EAB308; border-left: 2px solid #EAB308;
     }
-    .hud-corner::after {
-      content: ''; position: absolute; bottom: -1px; right: -1px; width: 12px; height: 12px;
-      border-bottom: 2px solid #00f0ff; border-right: 2px solid #00f0ff;
+    .leather-corner::after {
+      content: ''; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px;
+      border-bottom: 2px solid #EAB308; border-right: 2px solid #EAB308;
     }
-    @keyframes spinSlow {
+
+    @keyframes spinCompass {
       from { transform: rotate(0deg); } to { transform: rotate(360deg); }
     }
-    @keyframes spinRev {
+    @keyframes spinCompassRev {
       from { transform: rotate(360deg); } to { transform: rotate(0deg); }
     }
-    @keyframes pulseHolo {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.03); opacity: 0.68; }
-    }
-    @keyframes floatSlow {
+    @keyframes floatCase {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-7px); }
     }
-    .arc-ring-1 { animation: spinSlow 32s linear infinite; }
-    .arc-ring-2 { animation: spinRev 22s linear infinite; }
-    .arc-pulse { animation: pulseHolo 4s ease-in-out infinite; }
-    .float-hud { animation: floatSlow 5s ease-in-out infinite; }
+    .compass-ring-1 { animation: spinCompass 45s linear infinite; }
+    .compass-ring-2 { animation: spinCompassRev 30s linear infinite; }
+    .float-case { animation: floatCase 5.5s ease-in-out infinite; }
 
-    /* 3D 全息投影圓餅圖 (Holographic 3D Pie Chart) */
-    .holo-stage {
-      perspective: 750px;
+    /* 3D 鍊金術全息圓餅圖 */
+    .alchemy-stage {
+      perspective: 800px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .holo-pie-3d {
-      width: 190px;
-      height: 190px;
+    .alchemy-pie-3d {
+      width: 195px;
+      height: 195px;
       border-radius: 50%;
       position: relative;
-      transform: rotateX(48deg) rotateZ(-18deg);
+      transform: rotateX(48deg) rotateZ(-16deg);
       transform-style: preserve-3d;
       box-shadow:
-        0 14px 0 rgba(0, 168, 179, 0.35),
-        0 24px 35px rgba(0, 240, 255, 0.45),
-        inset 0 0 22px rgba(255, 255, 255, 0.25);
+        0 14px 0 rgba(180, 83, 9, 0.55),
+        0 24px 36px rgba(234, 179, 8, 0.4),
+        inset 0 0 22px rgba(255, 255, 255, 0.28);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
       cursor: pointer;
     }
-    .holo-pie-3d:hover {
-      transform: rotateX(26deg) rotateZ(0deg) scale(1.06);
+    .alchemy-pie-3d:hover {
+      transform: rotateX(24deg) rotateZ(0deg) scale(1.06);
       box-shadow:
-        0 10px 0 rgba(0, 240, 255, 0.45),
-        0 28px 45px rgba(0, 240, 255, 0.65),
+        0 10px 0 rgba(234, 179, 8, 0.65),
+        0 28px 46px rgba(234, 179, 8, 0.6),
         inset 0 0 28px rgba(255, 255, 255, 0.35);
     }
-    .holo-pie-core {
+    .alchemy-pie-core {
       position: absolute;
       inset: 52px;
       border-radius: 50%;
-      background: radial-gradient(circle, #062138 0%, #020a14 85%);
-      border: 2px solid rgba(0, 240, 255, 0.75);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.6), inset 0 0 12px rgba(0, 240, 255, 0.4);
+      background: radial-gradient(circle, #2B241D 0%, #14100D 88%);
+      border: 2px solid #EAB308;
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.55), inset 0 0 12px rgba(234, 179, 8, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       transform: translateZ(12px);
     }
-    .holo-emitter-ring {
-      width: 220px;
-      height: 64px;
+    .alchemy-pedestal {
+      width: 225px;
+      height: 62px;
       border-radius: 50%;
-      border: 1px dashed rgba(0, 240, 255, 0.45);
-      background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.22) 0%, transparent 70%);
+      border: 1px dashed rgba(234, 179, 8, 0.55);
+      background: radial-gradient(ellipse at center, rgba(234, 179, 8, 0.22) 0%, transparent 72%);
       margin-top: -22px;
       pointer-events: none;
     }
 
+    /* 台灣地圖樣式 */
+    .tw-county {
+      stroke: #44382B;
+      stroke-width: 1.5;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .tw-county:hover {
+      stroke: #FDE047;
+      stroke-width: 2.5;
+      filter: brightness(1.18);
+    }
+    .tw-visited {
+      fill: #10B981;
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45));
+    }
+    .tw-visited-heavy {
+      fill: #059669;
+      filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.7));
+    }
+    .tw-unvisited {
+      fill: #3B332B;
+      opacity: 0.72;
+    }
+    .tw-selected {
+      stroke: #EAB308 !important;
+      stroke-width: 3 !important;
+      fill: #EAB308 !important;
+    }
+
     ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.35); border-radius: 9999px; }
-    #reader video { border-radius: 8px; border: 1px solid #00f0ff; }
+    ::-webkit-scrollbar-thumb { background: rgba(234, 179, 8, 0.4); border-radius: 9999px; }
+    #reader video { border-radius: 10px; border: 2px solid #EAB308; }
   </style>
 </head>
-<body class="relative selection:bg-arc-cyan selection:text-black">
-  <div class="scanline fixed inset-0 z-40"></div>
+<body class="relative selection:bg-badger-gold selection:text-black">
 
   <div id="app" class="relative z-10 min-h-screen flex flex-col justify-between p-4 md:p-8 pb-28">
     
-    <!-- HUD 頂部儀表資訊列 -->
-    <header class="flex items-center justify-between border-b border-arc-border pb-3 text-xs hud-font tracking-wider">
+    <!-- 頂部黃銅銘牌導航列 -->
+    <header class="flex items-center justify-between border-b border-badger-border pb-3 text-xs tracking-wider">
       <div class="flex items-center gap-3 cursor-pointer" @click="currentView = 'landing'">
-        <div class="relative w-3 h-3">
-          <span class="absolute inset-0 rounded-full bg-arc-cyan animate-ping opacity-75"></span>
-          <span class="relative block w-3 h-3 rounded-full bg-arc-cyan"></span>
+        <div class="w-8 h-8 rounded-full bg-badger-gold/15 border border-badger-gold flex items-center justify-center text-base shadow">
+          🦡
         </div>
         <div>
-          <span class="text-arc-cyan font-bold tracking-widest text-sm">B.O.O.K.-OS</span>
-          <span class="text-arc-dimcyan ml-2 hidden sm:inline-block">// BIBLIO-CORE CODEX ARCHIVE</span>
+          <div class="font-cinzel text-badger-gold font-bold tracking-widest text-sm">ARCHIVE CASE // 1926</div>
+          <div class="text-[10px] text-amber-200/70 hidden sm:block">長衫客書坊 · 博物學家典藏手札</div>
         </div>
       </div>
-      <div class="flex items-center gap-3 text-[11px] text-arc-dimcyan">
-        <span class="hidden md:inline">CODEX: {{ syncStatusText }}</span>
-        <span class="text-arc-gold hidden sm:inline">READER: ALVIS</span>
-        <button v-if="currentView !== 'landing'" @click="currentView = 'landing'" class="text-arc-cyan border border-arc-border px-2.5 py-1 rounded hover:bg-arc-cyan/20 transition">
-          [ ⌂ HOME CORE ]
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="hidden md:inline text-amber-200/70 font-mono">STATUS: {{ syncStatusText }}</span>
+        <button v-if="currentView !== 'landing'" @click="currentView = 'landing'" class="text-badger-gold border border-badger-gold/60 bg-badger-leather px-3 py-1.5 rounded-lg hover:bg-badger-gold hover:text-black font-bold transition cursor-pointer">
+          ⌂ 返回皮箱核心
         </button>
       </div>
     </header>
 
-    <!-- ==================== 動態飛出跟隨的「存檔按鍵 + HINT 提示」 ==================== -->
-    <aside :class="hasUnsavedChanges ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-28 opacity-0 pointer-events-none'"
+    <!-- ==================== 動態飛出跟隨的「羊皮紙＋金色火漆印章存檔鍵」 ==================== -->
+    <aside :class="hasUnsavedChanges ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-32 opacity-0 pointer-events-none'"
            class="fixed bottom-6 right-5 sm:right-8 z-50 flex flex-col items-end gap-2 transition-all duration-500 ease-out">
       
-      <!-- 飛行提示氣泡 HINT -->
-      <div class="flex items-center gap-2 bg-arc-dark/95 border border-arc-gold px-3.5 py-2 rounded-xl text-xs text-arc-gold hud-font shadow-2xl animate-pulse">
-        <span class="w-2 h-2 rounded-full bg-arc-gold animate-ping"></span>
-        <span>HINT // 偵測到書庫資料變更，請點擊下方存檔同步！</span>
+      <!-- 羊皮紙飛行提示氣泡 HINT -->
+      <div class="parchment-card px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border-2 border-amber-600 animate-bounce">
+        <span class="text-base">📜</span>
+        <span>手札提醒：書庫資料已更動，請蓋下火漆印章存檔！</span>
       </div>
 
-      <!-- 存檔按鈕本體 -->
+      <!-- 金色火漆印章存檔按鈕 -->
       <button @click="saveToCloud" 
               :disabled="isSaving"
-              class="flex items-center gap-2.5 bg-gradient-to-r from-amber-500 to-arc-gold hover:from-white hover:to-arc-cyan text-black font-black px-6 py-3.5 rounded-2xl text-xs sm:text-sm hud-font shadow-[0_0_30px_rgba(255,208,0,0.65)] ring-4 ring-arc-gold/40 transform hover:scale-105 active:scale-95 transition cursor-pointer">
+              class="flex items-center gap-2.5 bg-gradient-to-r from-amber-500 via-badger-gold to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-stone-950 font-black px-6 py-3.5 rounded-full text-xs sm:text-sm shadow-[0_0_30px_rgba(234,179,8,0.7)] ring-4 ring-amber-500/40 transform hover:scale-105 active:scale-95 transition cursor-pointer">
         <span class="text-lg" v-if="isSaving">⏳</span>
-        <span class="text-lg" v-else>💾</span>
-        <span>{{ isSaving ? 'UPLOADING TELEMETRY...' : 'SAVE TO CLOUD // 立即存檔' }}</span>
+        <span class="text-lg" v-else>🔏</span>
+        <span>{{ isSaving ? '正在封印同步雲端...' : '蓋章存檔至雲端 (SAVE)' }}</span>
       </button>
     </aside>
 
-    <!-- ==================== 懸浮全息 CORE (LANDING PAGE — 點選才展開功能) ==================== -->
+    <!-- ==================== 懸浮魔法皮箱核心 (LANDING PAGE — 點選才展開模組) ==================== -->
     <section v-if="currentView === 'landing'" class="flex-1 flex flex-col items-center justify-center my-6 select-none">
       
-      <!-- 全息反應爐與軌道節點 -->
-      <div class="relative w-80 h-80 sm:w-[420px] sm:h-[420px] flex items-center justify-center float-hud">
-        <!-- 外旋轉光環 -->
-        <div class="arc-ring-1 absolute inset-2 rounded-full border border-dashed border-arc-cyan/35"></div>
-        <!-- 逆旋刻度環 -->
-        <div class="arc-ring-2 absolute inset-6 rounded-full border border-arc-cyan/25 border-t-arc-cyan/90 border-b-arc-gold/70"></div>
-        <!-- 脈衝外輝環 -->
-        <div class="arc-pulse absolute inset-12 rounded-full border-2 border-arc-cyan/45 box-glow"></div>
+      <!-- 黃銅星象羅盤與皮箱核心 -->
+      <div class="relative w-80 h-80 sm:w-[430px] sm:h-[430px] flex items-center justify-center float-case">
+        <!-- 外旋轉黃銅星象環 -->
+        <div class="compass-ring-1 absolute inset-2 rounded-full border border-dashed border-badger-gold/40"></div>
+        <!-- 逆旋刻度羅盤環 -->
+        <div class="compass-ring-2 absolute inset-6 rounded-full border-2 border-badger-gold/25 border-t-badger-gold border-b-emerald-500/70"></div>
+        <!-- 暖金光暈環 -->
+        <div class="absolute inset-12 rounded-full border border-badger-gold/45 brass-glow"></div>
         
-        <!-- 中央 BIBLIO-CORE 核心反應盤 -->
-        <div class="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-arc-dark/90 border-2 border-arc-cyan flex flex-col items-center justify-center text-center p-4 backdrop-blur-md box-glow">
-          <div class="text-[9px] hud-font tracking-widest text-arc-dimcyan">BIBLIO-CORE // ACTIVE</div>
-          <h2 class="text-xl sm:text-2xl font-black font-serif text-white glow-cyan mt-1">長衫客書坊</h2>
-          <div class="text-[11px] text-arc-cyan/90 font-serif mt-1">讀書人的事，能算偷麼？</div>
-          <div class="mt-2.5 px-3 py-0.5 rounded-full bg-arc-cyan/10 border border-arc-cyan/40 text-xs hud-font font-bold text-arc-gold">
-            {{ stats.totalOwned }} <span class="text-[10px] text-white/80 font-sans">冊實體藏書</span>
+        <!-- 中央皮箱徽章核心 -->
+        <div class="relative z-10 w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-gradient-to-b from-[#2B231D] to-[#171310] border-2 border-badger-gold flex flex-col items-center justify-center text-center p-5 shadow-2xl brass-glow">
+          <div class="text-[10px] font-cinzel tracking-widest text-badger-gold/80">NATURALIST'S ARCHIVE</div>
+          <h2 class="text-2xl sm:text-3xl font-black font-serif-tc text-badger-parchment gold-text-glow mt-1">長衫客書坊</h2>
+          <div class="text-xs text-amber-200/80 font-serif-tc italic mt-1">「讀書人的事，能算偷麼？」</div>
+          
+          <div class="mt-3 px-3.5 py-1 rounded-full bg-badger-gold/15 border border-badger-gold/50 text-xs font-bold text-badger-gold">
+            🧳 典藏 {{ stats.totalOwned }} 冊實體書
           </div>
-          <div class="text-[10px] hud-font text-arc-cyan mt-1.5">
-            2026 READ: <span class="text-white font-bold">{{ year2026TotalRead }}</span> 冊
+          <div class="text-[11px] text-emerald-400 font-bold mt-1.5">
+            2026 已完讀：{{ year2026TotalRead }} 冊
           </div>
         </div>
 
-        <!-- 圍繞核心的懸浮軌道按鈕 (點選開啟對應全息視窗) -->
-        <!-- 節點 01: 藏書縱覽 (頂) -->
+        <!-- 圍繞皮箱的懸浮黃銅銘牌按鈕 (點選才開啟對應面板) -->
         <button @click="openView('archive')" 
-                class="absolute -top-2 sm:top-1 bg-arc-dark/95 border border-arc-cyan px-3.5 py-2 rounded-xl text-xs hud-font text-arc-cyan hover:bg-arc-cyan hover:text-black transition transform hover:scale-110 shadow-[0_0_15px_rgba(0,240,255,0.35)] cursor-pointer">
-          [ 01 // 藏書縱覽 ]
+                class="absolute -top-2 sm:top-1 bg-[#231E1A] border-2 border-badger-gold px-4 py-2 rounded-xl text-xs font-bold text-badger-gold hover:bg-badger-gold hover:text-black transition transform hover:scale-110 shadow-xl cursor-pointer">
+          Ⅰ · 典藏書庫與編輯
         </button>
 
-        <!-- 節點 02: 圖書館 (右) -->
         <button @click="openView('library')" 
-                class="absolute -right-3 sm:-right-2 bg-arc-dark/95 border border-arc-cyan px-3.5 py-2 rounded-xl text-xs hud-font text-arc-cyan hover:bg-arc-cyan hover:text-black transition transform hover:scale-110 shadow-[0_0_15px_rgba(0,240,255,0.35)] cursor-pointer">
-          [ 02 // 圖書館 ({{ activeLoans.length }}) ]
+                class="absolute -right-4 sm:-right-2 bg-[#231E1A] border-2 border-badger-gold px-4 py-2 rounded-xl text-xs font-bold text-badger-gold hover:bg-badger-gold hover:text-black transition transform hover:scale-110 shadow-xl cursor-pointer">
+          Ⅱ · 圖書館 ({{ activeLoans.length }})
         </button>
 
-        <!-- 節點 03: 3D 全息數據中心 (底) -->
         <button @click="openView('metrics')" 
-                class="absolute -bottom-2 sm:bottom-1 bg-arc-dark/95 border border-arc-gold px-3.5 py-2 rounded-xl text-xs hud-font text-arc-gold hover:bg-arc-gold hover:text-black transition transform hover:scale-110 shadow-[0_0_15px_rgba(255,208,0,0.35)] cursor-pointer">
-          [ 03 // 3D全息分析 ]
+                class="absolute -bottom-2 sm:bottom-1 bg-[#231E1A] border-2 border-emerald-500 px-4 py-2 rounded-xl text-xs font-bold text-emerald-400 hover:bg-emerald-500 hover:text-black transition transform hover:scale-110 shadow-xl cursor-pointer">
+          Ⅲ · 鍊金數據與結算
         </button>
 
-        <!-- 節點 04: 條碼入庫 (左) -->
         <button @click="openView('add')" 
-                class="absolute -left-3 sm:-left-2 bg-arc-dark/95 border border-arc-cyan px-3.5 py-2 rounded-xl text-xs hud-font text-arc-cyan hover:bg-arc-cyan hover:text-black transition transform hover:scale-110 shadow-[0_0_15px_rgba(0,240,255,0.35)] cursor-pointer">
-          [ 04 // 掃碼入庫 ]
+                class="absolute -left-4 sm:-left-2 bg-[#231E1A] border-2 border-badger-gold px-4 py-2 rounded-xl text-xs font-bold text-badger-gold hover:bg-badger-gold hover:text-black transition transform hover:scale-110 shadow-xl cursor-pointer">
+          Ⅳ · 新書入箱
         </button>
       </div>
 
-      <!-- 下方次級浮動模組卡盤 (點擊才展開) -->
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-2xl text-center">
-        <button @click="openView('sources')" class="hud-corner p-3 bg-arc-panel border border-arc-border hover:border-arc-cyan transition rounded-lg cursor-pointer">
-          <div class="text-[9px] hud-font text-arc-dimcyan">ACQUISITION</div>
-          <div class="text-sm font-bold text-white mt-0.5">淘書全通路</div>
-          <div class="text-[11px] text-arc-cyan font-mono">{{ sourceGroups.length }} 處完整統計</div>
+      <!-- 下方四張復古手札功能卡 (點擊開啟) -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3.5 w-full max-w-2xl text-center">
+        <button @click="openView('map')" class="leather-corner p-3.5 bg-badger-panel border border-badger-border hover:border-emerald-400 transition rounded-xl cursor-pointer">
+          <div class="text-[10px] font-cinzel text-emerald-400">EXPEDITION MAP</div>
+          <div class="text-sm font-bold text-white mt-0.5">🗺️ 台灣淘書地圖</div>
+          <div class="text-[11px] text-amber-200/70 mt-0.5">點亮 {{ visitedCountiesCount }} 個縣市</div>
         </button>
 
-        <button @click="openView('wishlist')" class="hud-corner p-3 bg-arc-panel border border-arc-border hover:border-purple-400 transition rounded-lg cursor-pointer">
-          <div class="text-[9px] hud-font text-arc-dimcyan">WISH-CODEX</div>
-          <div class="text-sm font-bold text-white mt-0.5">待購心動庫</div>
-          <div class="text-[11px] text-purple-300 font-mono">{{ stats.wishlist }} 冊待入手</div>
+        <button @click="openView('wishlist')" class="leather-corner p-3.5 bg-badger-panel border border-badger-border hover:border-badger-gold transition rounded-xl cursor-pointer">
+          <div class="text-[10px] font-cinzel text-badger-gold">WISH SCROLL</div>
+          <div class="text-sm font-bold text-white mt-0.5">🔖 待購心願卷軸</div>
+          <div class="text-[11px] text-amber-200/70 mt-0.5">{{ stats.wishlist }} 冊待尋覓</div>
         </button>
 
-        <button @click="openView('reading')" class="hud-corner p-3 bg-arc-panel border border-arc-border hover:border-arc-gold transition rounded-lg cursor-pointer">
-          <div class="text-[9px] hud-font text-arc-dimcyan">IN-PROGRESS</div>
-          <div class="text-sm font-bold text-arc-gold mt-0.5">正在翻閱中</div>
-          <div class="text-[11px] text-white font-mono">{{ currentlyReadingBooks.length }} 冊閱讀中</div>
+        <button @click="openView('reading')" class="leather-corner p-3.5 bg-badger-panel border border-badger-border hover:border-amber-400 transition rounded-xl cursor-pointer">
+          <div class="text-[10px] font-cinzel text-amber-400">FIELD NOTES</div>
+          <div class="text-sm font-bold text-white mt-0.5">📖 案頭正在翻閱</div>
+          <div class="text-[11px] text-amber-200/70 mt-0.5">{{ currentlyReadingBooks.length }} 冊閱讀中</div>
         </button>
 
-        <button @click="openEslite('')" class="hud-corner p-3 bg-arc-panel border border-arc-border hover:border-red-400 transition rounded-lg cursor-pointer">
-          <div class="text-[9px] hud-font text-arc-dimcyan">ESLITE LINK</div>
-          <div class="text-sm font-bold text-red-400 mt-0.5">誠品線上直搜</div>
-          <div class="text-[11px] text-gray-400 font-mono">EXTERNAL PORTAL</div>
+        <button @click="openEslite('')" class="leather-corner p-3.5 bg-badger-panel border border-badger-border hover:border-red-400 transition rounded-xl cursor-pointer">
+          <div class="text-[10px] font-cinzel text-red-400">BOOKSHOP PORTAL</div>
+          <div class="text-sm font-bold text-red-300 mt-0.5">🏛️ 誠品線上直搜</div>
+          <div class="text-[11px] text-amber-200/70 mt-0.5">外部書目核對</div>
         </button>
       </div>
     </section>
 
-    <!-- ==================== 彈出式全息投影視窗 (HOLOGRAPHIC MODAL VIEW) ==================== -->
+    <!-- ==================== 彈出式復古手札視窗 (MODAL PANEL) ==================== -->
     <section v-if="currentView !== 'landing'" class="flex-1 my-3 flex flex-col max-w-4xl w-full mx-auto animate-fadeIn">
       
-      <!-- 視窗抬頭與關閉按鈕 -->
-      <div class="flex items-center justify-between bg-arc-panel border-t-2 border-x-2 border-arc-cyan px-4 py-3 rounded-t-xl box-glow">
+      <!-- 視窗黃銅抬頭與關閉按鈕 -->
+      <div class="flex items-center justify-between bg-[#2B231D] border-t-2 border-x-2 border-badger-gold px-4 py-3 rounded-t-xl brass-glow">
         <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 bg-arc-cyan rounded-full animate-ping"></span>
-          <span class="hud-font text-xs sm:text-sm font-bold text-arc-cyan tracking-wider">// MODULE: {{ viewTitleMap[currentView] || currentView.toUpperCase() }}</span>
+          <span class="text-base">🦡</span>
+          <span class="font-serif-tc text-sm sm:text-base font-bold text-badger-gold tracking-wider">{{ viewTitleMap[currentView] || currentView }}</span>
         </div>
-        <button @click="currentView = 'landing'" class="hud-font text-xs text-arc-cyan hover:text-black hover:bg-arc-cyan border border-arc-cyan px-3 py-1 rounded transition cursor-pointer font-bold">
-          [ ✕ 收合返回核心 ]
+        <button @click="currentView = 'landing'" class="text-xs text-badger-gold hover:text-black hover:bg-badger-gold border border-badger-gold px-3 py-1 rounded-lg transition cursor-pointer font-bold">
+          ✕ 收起皮箱
         </button>
       </div>
 
       <!-- 視窗主面板本體 -->
-      <div class="hud-corner bg-arc-panel/95 border-2 border-arc-cyan p-4 sm:p-6 rounded-b-xl backdrop-blur-xl space-y-6 flex-1 overflow-y-auto max-h-[76vh]">
+      <div class="leather-corner bg-badger-panel border-2 border-badger-gold p-4 sm:p-6 rounded-b-xl backdrop-blur-xl space-y-6 flex-1 overflow-y-auto max-h-[76vh]">
 
-        <!-- ==================== 模組 01：藏書縱覽 ==================== -->
+        <!-- ==================== 模組 Ⅰ：典藏書庫與全欄位微調 ==================== -->
         <div v-if="currentView === 'archive'" class="space-y-4">
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-arc-border pb-3">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-badger-border pb-3">
             <div class="flex flex-wrap gap-1.5 text-xs">
               <button v-for="loc in locationFilters" :key="loc.val" @click="filterLocation = loc.val"
-                      :class="filterLocation === loc.val ? 'bg-arc-cyan text-black font-bold' : 'border border-arc-border text-arc-cyan hover:bg-arc-cyan/20'"
-                      class="px-2.5 py-1 rounded transition">
+                      :class="filterLocation === loc.val ? 'bg-badger-gold text-black font-bold' : 'border border-badger-border text-badger-gold hover:bg-badger-gold/20'"
+                      class="px-2.5 py-1 rounded-lg transition cursor-pointer">
                 {{ loc.label }}
               </button>
               <button v-for="rf in readFilters" :key="rf.val" @click="filterRead = rf.val"
-                      :class="filterRead === rf.val ? 'bg-arc-gold text-black font-bold' : 'border border-arc-border text-arc-gold hover:bg-arc-gold/20'"
-                      class="px-2.5 py-1 rounded transition">
+                      :class="filterRead === rf.val ? 'bg-emerald-500 text-black font-bold' : 'border border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/20'"
+                      class="px-2.5 py-1 rounded-lg transition cursor-pointer">
                 {{ rf.label }}
               </button>
             </div>
-            <input v-model="searchQuery" placeholder="SCAN CODEX (書名/作者)..." 
-                   class="bg-arc-deep border border-arc-border text-xs px-3 py-1.5 rounded text-arc-cyan placeholder-arc-dimcyan/50 focus:outline-none focus:border-arc-cyan w-full sm:w-60 font-mono" />
+            <input v-model="searchQuery" placeholder="搜尋書名、作者、出處..." 
+                   class="bg-[#14110F] border border-badger-border text-xs px-3 py-1.5 rounded-lg text-badger-parchment placeholder-amber-200/40 focus:outline-none focus:border-badger-gold w-full sm:w-60" />
           </div>
 
-          <div v-if="filteredArchiveBooks.length === 0" class="py-12 text-center text-arc-dimcyan text-xs hud-font">NO MATCHING RECORDS FOUND</div>
-          <div v-else class="divide-y divide-arc-cyan/15 space-y-2.5">
+          <div v-if="filteredArchiveBooks.length === 0" class="py-12 text-center text-amber-200/60 text-xs">皮箱內找不到符合條件的書卷</div>
+          <div v-else class="divide-y divide-badger-border/25 space-y-2.5">
             <div v-for="(b, idx) in filteredArchiveBooks" :key="b.id" class="pt-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
               <div class="flex items-start gap-2.5 flex-1">
-                <span class="hud-font text-arc-cyan text-[11px] font-bold mt-0.5">#{{ formatIndex(idx + 1) }}</span>
+                <span class="font-mono text-badger-gold text-[11px] font-bold mt-0.5">#{{ formatIndex(idx + 1) }}</span>
                 <div>
-                  <h4 class="font-bold text-white text-sm sm:text-base tracking-wide">{{ b.title }}</h4>
-                  <p class="text-arc-dimcyan text-[11px]">
-                    {{ b.author || '未知作者' }} <span v-if="b.publisher">/ {{ b.publisher }}</span> 
-                    <span class="text-arc-cyan ml-1">[{{ b.source || '未填出處' }}]</span>
-                    <span class="text-arc-gold ml-1">({{ b.type || '新' }})</span>
+                  <h4 class="font-serif-tc font-bold text-white text-sm sm:text-base">{{ b.title }}</h4>
+                  <p class="text-amber-200/75 text-[11px] mt-0.5">
+                    {{ b.author || '未知作者' }} <span v-if="b.publisher">• {{ b.publisher }}</span> 
+                    <span class="text-emerald-400 ml-1.5">[{{ b.source || '未填出處' }}]</span>
+                    <span class="text-badger-gold ml-1">({{ b.type || '新' }})</span>
                   </p>
+                  <p v-if="b.note" class="text-[11px] text-amber-300/80 italic mt-0.5">📝 {{ b.note }}</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <!-- 狀態快速切換：標示閱讀完畢後自動同步累加進 2026 閱讀總數 -->
+                <!-- 快速切換閱讀狀態 -->
                 <select :value="b.readingStatus" @change="changeReadingStatus(b, $event.target.value)"
-                        :class="b.readingStatus === '閱讀完畢' ? 'border-emerald-400 text-emerald-300' : (b.readingStatus === '閱讀中' ? 'border-arc-gold text-arc-gold' : 'border-arc-border text-arc-dimcyan')"
-                        class="bg-arc-deep border px-2 py-1 rounded text-[11px] font-bold cursor-pointer">
+                        :class="b.readingStatus === '閱讀完畢' ? 'border-emerald-400 text-emerald-300' : (b.readingStatus === '閱讀中' ? 'border-badger-gold text-badger-gold' : 'border-badger-border text-amber-200/70')"
+                        class="bg-[#14110F] border px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">
                   <option value="未讀">待讀</option>
                   <option value="閱讀中">📖 閱讀中</option>
                   <option value="閱讀完畢">✓ 閱讀完畢 (+2026)</option>
                 </select>
 
-                <select v-model="b.location" @change="markDirty"
-                        class="bg-arc-deep border border-arc-border text-arc-cyan px-2 py-1 rounded text-[11px] cursor-pointer">
-                  <option value="在家">📍 老家</option>
-                  <option value="在租屋處">🏢 租屋處</option>
-                  <option value="售出">🏷️ 售出</option>
-                  <option value="願望待購">🔖 移至願望</option>
-                </select>
+                <!-- 全欄位微調編輯按鈕 -->
+                <button @click="openEditModal(b, 'book')" class="bg-badger-gold/20 hover:bg-badger-gold text-badger-gold hover:text-black border border-badger-gold/50 px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                  ✏️ 微調
+                </button>
 
-                <button @click="openEslite(b.title)" class="text-red-400 hover:text-white border border-red-500/40 px-2 py-1 rounded text-[10px]">誠品</button>
-                <button @click="deleteBook(b.id)" class="text-gray-500 hover:text-red-400 text-xs px-1">✕</button>
+                <button @click="openEslite(b.title)" class="text-red-300 hover:text-white border border-red-500/40 px-2 py-1 rounded-lg text-[10px] cursor-pointer">誠品</button>
+                <button @click="deleteBook(b.id)" class="text-stone-400 hover:text-red-400 text-xs px-1 cursor-pointer">✕</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== 模組 02：圖書館專區 (100% 防護修復版) ==================== -->
-        <div v-if="currentView === 'library'" class="space-y-6">
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-arc-border pb-3">
+        <!-- ==================== 模組 Ⅱ：台灣互動式淘書地圖 (SVG 縣市點亮) ==================== -->
+        <div v-if="currentView === 'map'" class="space-y-5">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-badger-border pb-3 gap-2">
             <div>
-              <h4 class="font-bold text-white text-base">🏛️ 大學圖書館借閱與學費回本系統</h4>
-              <p class="text-xs text-arc-dimcyan">累計借閱 {{ libraryRecords.length }} 冊 · 現正租借中 {{ activeLoans.length }} 冊</p>
+              <h4 class="font-serif-tc font-bold text-lg text-badger-gold">🗺️ 台灣博物學家淘書足跡地圖</h4>
+              <p class="text-xs text-amber-200/80">買過書的縣市自動亮起<span class="text-emerald-400 font-bold">赫夫帕夫草藥綠</span>，未踏足縣市為羊皮紙灰；點擊縣市可調閱當地戰利品。</p>
             </div>
-            <button @click="showAddLib = !showAddLib" class="bg-arc-cyan text-black font-bold hud-font text-xs px-3.5 py-1.5 rounded hover:bg-white transition">
-              {{ showAddLib ? '✕ 取消' : '+ 登記新借閱' }}
-            </button>
-          </div>
-
-          <!-- 新增借閱表單 -->
-          <form v-if="showAddLib" @submit.prevent="addLibraryRecord" class="p-4 bg-arc-deep border border-arc-cyan rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <input v-model.trim="newLib.title" placeholder="借閱書名 *" required class="bg-black border border-arc-border p-2 rounded text-white" />
-            <input v-model.trim="newLib.author" placeholder="作者" class="bg-black border border-arc-border p-2 rounded text-white" />
-            <input v-model.trim="newLib.callNo" placeholder="索書號 (例如 957 8666)" class="bg-black border border-arc-border p-2 rounded text-arc-cyan font-mono" />
-            <input v-model.trim="newLib.dueDate" placeholder="應還日期 (YYYY-MM-DD)" class="bg-black border border-arc-border p-2 rounded text-white font-mono" />
-            <button type="submit" class="sm:col-span-2 bg-arc-cyan text-black font-bold py-2 rounded hud-font">✓ 確認登記借閱</button>
-          </form>
-
-          <!-- 學費回本指標 HUD -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-            <div class="p-3.5 bg-arc-deep border border-arc-border rounded-xl">
-              <div class="text-[10px] hud-font text-arc-dimcyan">TOTAL LIBRARY LOANS</div>
-              <div class="text-2xl font-bold hud-font text-arc-cyan mt-1">{{ libraryRecords.length }} <span class="text-xs font-sans">冊</span></div>
-            </div>
-            <div class="p-3.5 bg-arc-deep border border-arc-border rounded-xl">
-              <div class="text-[10px] hud-font text-arc-dimcyan">SAVED BOOK VALUE</div>
-              <div class="text-2xl font-bold hud-font text-emerald-400 mt-1">${{ libStats.totalSavedValue.toLocaleString() }}</div>
-            </div>
-            <div class="p-3.5 bg-arc-deep border border-arc-border rounded-xl">
-              <div class="text-[10px] hud-font text-arc-dimcyan">TUITION ROI ($20,000/SEM)</div>
-              <div class="text-2xl font-bold hud-font text-arc-gold mt-1">{{ libStats.semesterEquivalent }} <span class="text-xs font-sans">學期 ({{ libStats.roiPercent }}%)</span></div>
+            <div class="flex items-center gap-3 text-[11px] bg-[#14110F] px-3 py-1.5 rounded-lg border border-badger-border">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> 已購書 ({{ visitedCountiesCount }}縣市)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#3B332B] inline-block"></span> 未插旗</span>
             </div>
           </div>
 
-          <!-- 借閱主題分佈 -->
-          <div class="p-4 bg-arc-deep border border-arc-border rounded-xl space-y-2.5">
-            <div class="text-xs font-bold text-arc-cyan hud-font">SUBJECT TELEMETRY // 借閱主題領域分佈</div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-              <div v-for="cat in libCategories" :key="cat.name" class="p-2 rounded bg-arc-panel border border-arc-border/50 flex justify-between items-center">
-                <span class="text-white">{{ cat.icon }} {{ cat.name }}</span>
-                <span class="font-mono font-bold text-arc-cyan">{{ cat.count }} 冊</span>
-              </div>
-            </div>
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- 左側：台灣各縣市互動 SVG 地圖 -->
+            <div class="md:col-span-6 bg-[#14110F] rounded-2xl border border-badger-border p-4 flex flex-col items-center justify-center relative">
+              <div class="text-[10px] font-cinzel text-badger-gold/70 mb-2">CLICK A TERRITORY TO INSPECT</div>
+              
+              <svg viewBox="0 0 300 460" class="w-full max-w-[270px] h-auto select-none">
+                <!-- 基隆市 -->
+                <path d="M218,32 L232,36 L226,46 L214,42 Z" :class="getCountyClass('基隆市')" @click="selectCounty('基隆市')" />
+                <!-- 台北市 -->
+                <path d="M202,38 L216,36 L216,52 L202,52 Z" :class="getCountyClass('台北市')" @click="selectCounty('台北市')" />
+                <!-- 新北市 -->
+                <path d="M186,34 L202,34 L202,54 L218,54 L236,44 L244,62 L216,78 L188,68 Z" :class="getCountyClass('新北市')" @click="selectCounty('新北市')" />
+                <!-- 桃園市 -->
+                <path d="M164,52 L188,54 L194,76 L176,88 L158,72 Z" :class="getCountyClass('桃園市')" @click="selectCounty('桃園市')" />
+                <!-- 新竹縣市 -->
+                <path d="M150,74 L176,88 L184,108 L156,112 L144,92 Z" :class="getCountyClass('新竹')" @click="selectCounty('新竹')" />
+                <!-- 苗栗縣 -->
+                <path d="M134,106 L168,112 L172,138 L128,136 Z" :class="getCountyClass('苗栗縣')" @click="selectCounty('苗栗縣')" />
+                <!-- 台中市 -->
+                <path d="M118,136 L184,138 L194,168 L112,166 Z" :class="getCountyClass('台中市')" @click="selectCounty('台中市')" />
+                <!-- 彰化縣 -->
+                <path d="M102,166 L134,166 L132,198 L96,196 Z" :class="getCountyClass('彰化縣')" @click="selectCounty('彰化縣')" />
+                <!-- 南投縣 -->
+                <path d="M134,166 L188,168 L184,226 L134,222 Z" :class="getCountyClass('南投縣')" @click="selectCounty('南投縣')" />
+                <!-- 雲林縣 -->
+                <path d="M90,198 L134,198 L134,226 L86,224 Z" :class="getCountyClass('雲林縣')" @click="selectCounty('雲林縣')" />
+                <!-- 嘉義縣市 -->
+                <path d="M86,226 L154,226 L152,256 L84,254 Z" :class="getCountyClass('嘉義')" @click="selectCounty('嘉義')" />
+                <!-- 台南市 -->
+                <path d="M78,256 L136,256 L132,302 L74,298 Z" :class="getCountyClass('台南市')" @click="selectCounty('台南市')" />
+                <!-- 高雄市 -->
+                <path d="M84,302 L154,256 L162,312 L118,366 L88,354 Z" :class="getCountyClass('高雄市')" @click="selectCounty('高雄市')" />
+                <!-- 屏東縣 -->
+                <path d="M118,366 L154,322 L162,388 L144,436 L128,426 L122,388 Z" :class="getCountyClass('屏東縣')" @click="selectCounty('屏東縣')" />
+                <!-- 宜蘭縣 -->
+                <path d="M194,76 L236,68 L226,126 L188,128 Z" :class="getCountyClass('宜蘭縣')" @click="selectCounty('宜蘭縣')" />
+                <!-- 花蓮縣 -->
+                <path d="M188,128 L226,126 L208,248 L178,246 Z" :class="getCountyClass('花蓮縣')" @click="selectCounty('花蓮縣')" />
+                <!-- 台東縣 -->
+                <path d="M178,246 L208,248 L184,368 L156,368 Z" :class="getCountyClass('台東縣')" @click="selectCounty('台東縣')" />
+                <!-- 澎湖縣 -->
+                <rect x="34" y="236" width="22" height="28" rx="4" :class="getCountyClass('澎湖縣')" @click="selectCounty('澎湖縣')" />
+                <!-- 金門縣 -->
+                <rect x="26" y="130" width="24" height="16" rx="3" :class="getCountyClass('金門縣')" @click="selectCounty('金門縣')" />
 
-          <!-- 現正借閱中清單 -->
-          <div class="space-y-3">
-            <div class="text-xs font-bold text-arc-cyan hud-font flex items-center justify-between border-b border-arc-border pb-1.5">
-              <span>ACTIVE LOANS // 現正租借中</span>
-              <span>{{ activeLoans.length }} 冊</span>
+                <!-- 地圖上的重點縣市文字標籤 -->
+                <text x="142" y="155" fill="#fff" font-size="10" font-weight="bold" pointer-events="none">台中</text>
+                <text x="102" y="216" fill="#fff" font-size="10" font-weight="bold" pointer-events="none">雲林</text>
+                <text x="96" y="282" fill="#fff" font-size="10" font-weight="bold" pointer-events="none">台南</text>
+                <text x="190" y="195" fill="#aaa" font-size="10" pointer-events="none">花蓮</text>
+              </svg>
+
+              <!-- 雲端線上書店獨立浮動島 -->
+              <button @click="selectCounty('線上通路')" 
+                      :class="selectedCounty === '線上通路' ? 'bg-badger-gold text-black font-bold' : 'bg-emerald-950/60 border border-emerald-500/60 text-emerald-300 hover:bg-emerald-500/20'"
+                      class="mt-3 w-full py-2 px-3 rounded-xl text-xs flex justify-between items-center transition cursor-pointer">
+                <span>☁️ 雲端／線上電商通路（蝦皮、誠品線上、讀冊等）</span>
+                <span class="font-mono font-bold">{{ countyBookMap['線上通路'] ? countyBookMap['線上通路'].length : 0 }} 冊</span>
+              </button>
             </div>
-            <div v-if="activeLoans.length === 0" class="p-6 text-center text-xs text-arc-dimcyan bg-arc-deep rounded-xl border border-arc-border">目前無借閱中圖書</div>
-            <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div v-for="item in activeLoans" :key="item.id" class="p-3.5 bg-arc-deep border border-arc-cyan/70 rounded-xl space-y-2.5 box-glow flex flex-col justify-between">
-                <div>
-                  <div class="flex justify-between text-[10px] hud-font text-arc-dimcyan mb-1">
-                    <span>{{ item.callNo || 'LIBRARY' }}</span>
-                    <span class="text-arc-gold">DUE: {{ item.dueDate || '2026-11-18' }}</span>
+
+            <!-- 右側：選中縣市的戰利品詳情卷軸 -->
+            <div class="md:col-span-6 space-y-3">
+              <div class="p-4 bg-[#14110F] rounded-2xl border border-badger-gold/60 space-y-3">
+                <div class="flex justify-between items-center border-b border-badger-border pb-2">
+                  <div>
+                    <span class="text-xs text-badger-gold font-bold">📍 當前檢視區域：</span>
+                    <span class="text-base font-serif-tc font-bold text-white ml-1">{{ selectedCounty }}</span>
                   </div>
-                  <h5 class="font-bold text-white text-sm leading-snug">{{ item.title }}</h5>
-                  <div class="text-[11px] text-arc-dimcyan mt-1">{{ item.author }}</div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
+                        :class="selectedCountyBooks.length > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-stone-800 text-stone-400'">
+                    {{ selectedCountyBooks.length > 0 ? `已插旗 · ${selectedCountyBooks.length} 冊` : '尚未買過書 (灰色)' }}
+                  </span>
                 </div>
-                <div class="pt-2 border-t border-arc-border/40 flex justify-between items-center text-xs">
-                  <button @click="openEslite(item.title)" class="text-red-400 hover:text-white text-[11px]">📖 誠品找書</button>
-                  <button @click="markAsReturned(item.id)" class="text-emerald-300 border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1 rounded text-[11px] hover:bg-emerald-500 hover:text-black transition font-bold">✓ 標記已還</button>
+
+                <div v-if="selectedCountyBooks.length === 0" class="py-10 text-center space-y-2">
+                  <div class="text-2xl">🧭</div>
+                  <div class="text-xs text-amber-200/70">你在「{{ selectedCounty }}」還沒有留下任何購書足跡！</div>
+                  <div class="text-[11px] text-stone-400">下次去當地旅遊逛獨立書店時，記得把戰利品登錄進來點亮這塊版圖。</div>
+                </div>
+
+                <div v-else class="divide-y divide-badger-border/30 max-h-72 overflow-y-auto pr-1">
+                  <div v-for="b in selectedCountyBooks" :key="b.id" class="py-2.5 flex justify-between items-center text-xs gap-2">
+                    <div>
+                      <div class="font-bold text-white">{{ b.title }}</div>
+                      <div class="text-[11px] text-emerald-400">{{ b.source }} <span class="text-amber-200/60">· {{ b.type }} · {{ b.location }}</span></div>
+                    </div>
+                    <button @click="openEditModal(b, 'book')" class="text-[10px] text-badger-gold border border-badger-gold/40 px-2 py-1 rounded hover:bg-badger-gold hover:text-black">✏️ 編輯</button>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- 歷史歸還紀錄摺疊區 -->
-          <div class="space-y-2 pt-2">
-            <button @click="showReturnedHistory = !showReturnedHistory" class="w-full text-left p-3 bg-arc-deep border border-arc-border rounded-xl text-xs hud-font text-arc-dimcyan hover:text-arc-cyan flex justify-between items-center">
-              <span>ARCHIVE LOG // 已歸還歷史紀錄 ({{ returnedHistory.length }} 冊)</span>
-              <span>{{ showReturnedHistory ? '▲ 收合' : '▼ 展開檢視' }}</span>
-            </button>
-            <div v-if="showReturnedHistory" class="bg-arc-deep border border-arc-border rounded-xl p-3 max-h-60 overflow-y-auto divide-y divide-arc-border/30 text-xs">
-              <div v-for="rec in returnedHistory" :key="rec.id" class="py-2 flex justify-between items-center gap-2">
-                <div>
-                  <span class="text-white font-medium">{{ rec.title }}</span>
-                  <span class="text-[10px] text-arc-dimcyan ml-2 font-mono">{{ rec.returnDate || rec.borrowDate }}</span>
+              <!-- 縣市戰力排行榜 -->
+              <div class="p-3.5 bg-[#14110F] rounded-2xl border border-badger-border space-y-2">
+                <div class="text-xs font-bold text-badger-gold">🏆 台灣各縣市與線上購書分佈總覽</div>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  <button v-for="(list, cName) in countyBookMap" :key="cName" @click="selectCounty(cName)"
+                          :class="selectedCounty === cName ? 'bg-badger-gold text-black font-bold' : 'bg-[#231E1A] text-emerald-300 border border-emerald-500/30'"
+                          class="px-2.5 py-1 rounded-lg cursor-pointer transition">
+                    {{ cName }} ({{ list.length }})
+                  </button>
                 </div>
-                <button @click="copyLibToWishlist(rec)" class="text-[10px] text-purple-300 border border-purple-500/40 px-2 py-0.5 rounded hover:bg-purple-500/20 flex-shrink-0">+ 想買收藏</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== 模組 03：3D 全息投影數據中心 (METRICS & PIE CHART) ==================== -->
+        <!-- ==================== 模組 Ⅲ：多樣化鍊金數據中心與 2026 年度結算 ==================== -->
         <div v-if="currentView === 'metrics'" class="space-y-6">
           
-          <!-- 3D 全息投影圓餅圖區 (Holographic 3D Pie Chart) -->
-          <div class="p-5 bg-arc-deep border border-arc-cyan/70 rounded-2xl box-glow">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-arc-border pb-2.5 mb-5 gap-2">
-              <span class="hud-font text-xs sm:text-sm font-bold text-arc-cyan">HOLOGRAPHIC 3D PIE // 藏書結構全息投影</span>
-              <div class="flex gap-1.5 text-xs">
-                <button @click="pieMode = 'source'" :class="pieMode === 'source' ? 'bg-arc-cyan text-black font-bold' : 'border border-arc-border text-arc-cyan'" class="px-2.5 py-0.5 rounded transition">依購書通路分佈</button>
-                <button @click="pieMode = 'status'" :class="pieMode === 'status' ? 'bg-arc-gold text-black font-bold' : 'border border-arc-border text-arc-gold'" class="px-2.5 py-0.5 rounded transition">依閱讀進度分佈</button>
+          <!-- 1. 3D 鍊金術全息投影圓餅圖 (多維度切換) -->
+          <div class="p-5 bg-[#14110F] border border-badger-gold/70 rounded-2xl brass-glow">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-badger-border pb-3 mb-5 gap-2">
+              <span class="font-cinzel text-xs sm:text-sm font-bold text-badger-gold">ALCHEMY 3D PIE // 藏書結構立體投影</span>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button @click="pieMode = 'realm'" :class="pieMode === 'realm' ? 'bg-badger-gold text-black font-bold' : 'border border-badger-border text-badger-gold'" class="px-2.5 py-1 rounded transition cursor-pointer">三界閱讀形態</button>
+                <button @click="pieMode = 'source'" :class="pieMode === 'source' ? 'bg-emerald-500 text-black font-bold' : 'border border-emerald-500/50 text-emerald-400'" class="px-2.5 py-1 rounded transition cursor-pointer">全部購書通路</button>
+                <button @click="pieMode = 'status'" :class="pieMode === 'status' ? 'bg-amber-500 text-black font-bold' : 'border border-amber-500/50 text-amber-300'" class="px-2.5 py-1 rounded transition cursor-pointer">消化與積讀比</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              <!-- 左側：3D 傾斜全息圓餅圖本體 + 底座光束投射器 -->
-              <div class="holo-stage py-4">
-                <div class="holo-pie-3d" :style="{ background: pieConicGradient }">
-                  <div class="holo-pie-core">
-                    <span class="text-[9px] hud-font text-arc-dimcyan">{{ pieMode === 'source' ? 'TOTAL CHANNELS' : 'OWNED BOOKS' }}</span>
-                    <span class="text-xl font-black hud-font text-white glow-cyan">{{ pieMode === 'source' ? sourceGroups.length : stats.totalOwned }}</span>
-                    <span class="text-[9px] hud-font text-arc-cyan">{{ pieMode === 'source' ? 'SOURCES' : 'VOLUMES' }}</span>
+              <!-- 左側：3D 傾斜全息圓餅圖 -->
+              <div class="alchemy-stage py-4">
+                <div class="alchemy-pie-3d" :style="{ background: pieConicGradient }">
+                  <div class="alchemy-pie-core">
+                    <span class="text-[9px] font-cinzel text-amber-200/70">{{ pieCenterTitle }}</span>
+                    <span class="text-xl font-black font-cinzel text-badger-gold gold-text-glow">{{ pieCenterValue }}</span>
+                    <span class="text-[9px] text-emerald-400 font-bold">{{ pieCenterSub }}</span>
                   </div>
                 </div>
-                <div class="holo-emitter-ring"></div>
-                <div class="text-[10px] hud-font text-arc-dimcyan mt-1">HOVER TO TILT PROJECTION ANGLE</div>
+                <div class="alchemy-pedestal"></div>
               </div>
 
-              <!-- 右側：全息圖例明細 (完整計算所有項目) -->
-              <div class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs font-mono">
-                <div v-for="slice in pieSlices" :key="slice.label" class="flex items-center justify-between p-2 rounded bg-arc-panel border border-arc-border/50">
+              <!-- 右側：完整圖例明細 -->
+              <div class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs">
+                <div v-for="slice in pieSlices" :key="slice.label" class="flex items-center justify-between p-2.5 rounded-xl bg-[#231E1A] border border-badger-border/40">
                   <div class="flex items-center gap-2 truncate">
-                    <span class="w-3 h-3 rounded-sm flex-shrink-0" :style="{ backgroundColor: slice.color, boxShadow: '0 0 8px ' + slice.color }"></span>
-                    <span class="text-white font-sans font-medium truncate">{{ slice.label }}</span>
+                    <span class="w-3 h-3 rounded-full flex-shrink-0" :style="{ backgroundColor: slice.color, boxShadow: '0 0 8px ' + slice.color }"></span>
+                    <span class="text-white font-medium truncate">{{ slice.label }}</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-shrink-0">
-                    <span class="text-arc-cyan font-bold">{{ slice.count }} 冊</span>
-                    <span class="text-arc-dimcyan text-[11px]">({{ slice.percent }}%)</span>
+                  <div class="flex items-center gap-2 flex-shrink-0 font-mono">
+                    <span class="text-badger-gold font-bold">{{ slice.count }} 冊</span>
+                    <span class="text-amber-200/60 text-[11px]">({{ slice.percent }}%)</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 年度閱讀結算 (2026 動態同步已讀 + 2025 基準 38 本) -->
-          <div class="p-4 bg-arc-deep border border-arc-border rounded-2xl space-y-3">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-arc-border pb-2">
-              <span class="hud-font text-xs font-bold text-arc-cyan">YEAR-END TELEMETRY // 年度閱讀結算</span>
-              <div class="flex gap-1.5 text-xs">
-                <button v-for="yr in ['2026', '2025']" :key="yr" @click="selectedYear = yr"
-                        :class="selectedYear === yr ? 'bg-arc-cyan text-black font-bold' : 'border border-arc-border text-arc-cyan'"
-                        class="px-2.5 py-0.5 rounded text-xs transition">
-                  {{ yr }} 年度
+          <!-- 2. 多樣化趣味統計四宮格 (積讀診斷 + 地理遷徙 + 新舊省錢比 + 今日命運抽書機) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 積讀山脈消化率 & 今日命運抽書機 -->
+            <div class="p-4 bg-[#14110F] border border-badger-border rounded-2xl space-y-3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs font-bold text-badger-gold border-b border-badger-border/50 pb-1.5">
+                  <span>🏔️ 積讀山脈 (Tsundoku) 消化診斷</span>
+                  <span class="font-mono text-emerald-400">消化率 {{ digestRate }}%</span>
+                </div>
+                <p class="text-xs text-amber-200/80">
+                  目前書櫃裡還有 <span class="text-white font-bold">{{ stats.unread }} 冊</span> 尚未翻閱的待讀藏書。不知道今天看哪本？讓魔法羅盤幫你抽一本：
+                </p>
+              </div>
+              
+              <div class="p-3 bg-[#231E1A] rounded-xl border border-badger-gold/40 flex items-center justify-between gap-2">
+                <div class="truncate">
+                  <div class="text-[10px] text-badger-gold">✨ 今日命運推薦書卷：</div>
+                  <div class="text-sm font-serif-tc font-bold text-white truncate">{{ destinyBook ? `《${destinyBook.title}》` : '點擊右側抽取' }}</div>
+                </div>
+                <button @click="drawDestinyBook" class="bg-badger-gold hover:bg-amber-400 text-black font-bold text-xs px-3 py-2 rounded-lg flex-shrink-0 transition cursor-pointer">
+                  🎲 抽一本
                 </button>
               </div>
             </div>
 
+            <!-- 地理遷徙分佈 & 新舊書省錢效益 -->
+            <div class="p-4 bg-[#14110F] border border-badger-border rounded-2xl space-y-2.5 text-xs">
+              <div class="font-bold text-badger-gold border-b border-badger-border/50 pb-1.5">
+                <span>🧭 藏書地理駐紮與財務鍊金術</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded bg-[#231E1A]">
+                <span class="text-amber-200/80">📍 鎮守台中老家 vs 🏢 雲林租屋處:</span>
+                <span class="font-mono font-bold text-white">{{ stats.home }} 冊 / {{ stats.rental }} 冊</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded bg-[#231E1A]">
+                <span class="text-amber-200/80">💰 自有藏書估算總價值:</span>
+                <span class="font-mono font-bold text-badger-gold">${{ totalAssetValue.toLocaleString() }} NTD</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded bg-[#231E1A]">
+                <span class="text-amber-200/80">♻️ 二手淘書 ({{ stats.usedCount }}冊) 省下差額:</span>
+                <span class="font-mono font-bold text-emerald-400">${{ (stats.usedCount * 200).toLocaleString() }} NTD</span>
+              </div>
+              <div class="flex justify-between items-center p-2 rounded bg-[#231E1A]">
+                <span class="text-amber-200/80">🏛️ 圖書館借閱省下學費 ({{ libStats.semesterEquivalent }}學期):</span>
+                <span class="font-mono font-bold text-emerald-400">${{ libStats.totalSavedValue.toLocaleString() }} NTD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 2026 月底年度大結算卷軸 & 2025 對比 -->
+          <div class="p-5 bg-gradient-to-br from-[#261F18] to-[#14110F] border-2 border-badger-gold/70 rounded-2xl space-y-4 brass-glow">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-badger-border pb-2.5">
+              <div>
+                <span class="font-serif-tc text-base font-bold text-badger-gold">📜 2026 年終閱讀大結算報告 (Year-End Scroll)</span>
+                <p class="text-[11px] text-amber-200/75 mt-0.5">彙整 2026 全年閱讀戰果，可直接匯出作為年度回顧存檔。</p>
+              </div>
+              <button @click="exportYearEndReport" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                📥 匯出 2026 結算報告卡 (.txt)
+              </button>
+            </div>
+
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div class="p-3 border border-arc-border/60 rounded-xl bg-arc-panel">
-                <div class="text-[10px] hud-font text-arc-dimcyan">{{ selectedYear }} 總讀畢冊數</div>
-                <div class="text-2xl font-bold hud-font text-emerald-400 mt-1">{{ selectedYear === '2026' ? year2026TotalRead : 38 }} <span class="text-xs font-sans">冊</span></div>
-                <div v-if="selectedYear === '2026' && extra2026Finished > 0" class="text-[10px] text-arc-gold mt-0.5">含新標記 +{{ extra2026Finished }} 冊</div>
+              <div class="p-3 rounded-xl bg-[#14110F] border border-badger-border">
+                <div class="text-[11px] text-amber-200/70">2026 累計完讀</div>
+                <div class="text-2xl font-black font-mono text-emerald-400 mt-1">{{ year2026TotalRead }} <span class="text-xs font-normal">冊</span></div>
+                <div class="text-[10px] text-badger-gold mt-0.5">較 2025 成長 {{ Math.round((year2026TotalRead / 38) * 100) }}%</div>
               </div>
-              <div class="p-3 border border-arc-border/60 rounded-xl bg-arc-panel">
-                <div class="text-[10px] hud-font text-arc-dimcyan">平均每月消化</div>
-                <div class="text-2xl font-bold hud-font text-arc-cyan mt-1">{{ selectedYear === '2026' ? (year2026TotalRead / 11).toFixed(1) : '3.2' }} <span class="text-xs font-sans">冊/月</span></div>
+              <div class="p-3 rounded-xl bg-[#14110F] border border-badger-border">
+                <div class="text-[11px] text-amber-200/70">2025 去年基準</div>
+                <div class="text-2xl font-black font-mono text-white mt-1">38 <span class="text-xs font-normal">冊</span></div>
+                <div class="text-[10px] text-amber-200/50 mt-0.5">月均 3.2 冊</div>
               </div>
-              <div class="p-3 border border-arc-border/60 rounded-xl bg-arc-panel">
-                <div class="text-[10px] hud-font text-arc-dimcyan">核心閱讀主題</div>
-                <div class="text-xs sm:text-sm font-bold text-arc-gold mt-2 truncate">{{ selectedYear === '2026' ? '電影劇本 / 紀實攝影' : '哲學思辨 / 反烏托邦' }}</div>
+              <div class="p-3 rounded-xl bg-[#14110F] border border-badger-border">
+                <div class="text-[11px] text-amber-200/70">2026 月均閱讀力</div>
+                <div class="text-2xl font-black font-mono text-badger-gold mt-1">{{ (year2026TotalRead / 12).toFixed(1) }} <span class="text-xs font-normal">冊/月</span></div>
+                <div class="text-[10px] text-emerald-400 mt-0.5">穩定高產輸出</div>
               </div>
-              <div class="p-3 border border-arc-border/60 rounded-xl bg-arc-panel">
-                <div class="text-[10px] hud-font text-arc-dimcyan">年度紀錄狀態</div>
-                <div class="text-xs sm:text-sm font-bold text-white mt-2">{{ selectedYear === '2026' ? '進行中 (持續更新)' : '已封存 (38冊)' }}</div>
+              <div class="p-3 rounded-xl bg-[#14110F] border border-badger-border">
+                <div class="text-[11px] text-amber-200/70">年度最常買通路</div>
+                <div class="text-sm font-bold text-white mt-2 truncate">{{ topSourceLocation.name }}</div>
+                <div class="text-[10px] text-badger-gold mt-0.5">共入手 {{ topSourceLocation.count }} 冊</div>
               </div>
             </div>
           </div>
 
-          <!-- 全部通路統計 + 購書開銷結算 -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- 全部購書通路完整排行 (無數量限制) -->
-            <div class="p-4 bg-arc-deep border border-arc-border rounded-2xl space-y-3">
-              <div class="hud-font text-xs font-bold text-arc-cyan flex justify-between border-b border-arc-border pb-1.5">
-                <span>ALL CHANNELS // 全部購書通路統計</span>
-                <span class="text-arc-gold">共 {{ sourceGroups.length }} 處</span>
-              </div>
-              <div class="space-y-1.5 text-xs font-mono max-h-60 overflow-y-auto pr-1">
-                <div v-for="(src, idx) in sourceGroups" :key="src.name" class="flex justify-between items-center p-2 rounded bg-arc-panel border border-arc-border/40">
-                  <span class="text-white truncate">{{ idx + 1 }}. {{ src.name }} <span v-if="idx===0" class="text-arc-gold text-[10px]">👑</span></span>
-                  <span class="text-arc-cyan font-bold flex-shrink-0 ml-2">{{ src.count }} 冊 ({{ stats.totalOwned ? Math.round((src.count / stats.totalOwned)*100) : 0 }}%)</span>
-                </div>
-              </div>
+          <!-- 4. 2027 預期目標規劃板 (2027 尚未開始，不顯示進行中進度條) -->
+          <div class="p-4 bg-[#14110F] border border-amber-500/50 rounded-2xl space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-badger-border/50 pb-2">
+              <span class="text-xs sm:text-sm font-bold text-badger-gold">🎯 2027 新年度預期目標規劃板 [尚未開始]</span>
+              <span class="text-[10px] font-mono text-amber-200/70">2027.01.01 自動啟動進度追蹤</span>
             </div>
-
-            <!-- 開銷與省錢結算 -->
-            <div class="p-4 bg-arc-deep border border-arc-border rounded-2xl space-y-3">
-              <div class="hud-font text-xs font-bold text-arc-cyan border-b border-arc-border pb-1.5">
-                <span>FINANCIAL TELEMETRY // 開銷與省錢效益</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 bg-[#231E1A] rounded-xl flex items-center justify-between">
+                <span class="text-amber-200/80">2027 預期閱讀目標：</span>
+                <div class="flex items-center gap-1.5">
+                  <input v-model.number="nextYearTarget" @change="markDirty" type="number" class="w-20 bg-black border border-badger-gold text-badger-gold font-bold font-mono text-center rounded py-1" />
+                  <span>冊</span>
+                </div>
               </div>
-              <div class="space-y-2 text-xs">
-                <div class="flex justify-between items-center p-2.5 rounded bg-arc-panel border border-arc-border/40">
-                  <span class="text-arc-dimcyan">自有藏書估算總花費:</span>
-                  <span class="text-arc-cyan font-mono font-bold text-sm">${{ totalAssetValue.toLocaleString() }} NTD</span>
-                </div>
-                <div class="flex justify-between items-center p-2.5 rounded bg-arc-panel border border-arc-border/40">
-                  <span class="text-arc-dimcyan">二手舊書淘寶省下:</span>
-                  <span class="text-emerald-400 font-mono font-bold text-sm">${{ (stats.usedCount * 200).toLocaleString() }} NTD</span>
-                </div>
-                <div class="flex justify-between items-center p-2.5 rounded bg-arc-panel border border-arc-border/40">
-                  <span class="text-arc-dimcyan">圖書館免費借閱省下:</span>
-                  <span class="text-arc-gold font-mono font-bold text-sm">${{ libStats.totalSavedValue.toLocaleString() }} NTD</span>
+              <div class="p-3 bg-[#231E1A] rounded-xl flex items-center justify-between">
+                <span class="text-amber-200/80">2027 預期購書預算：</span>
+                <div class="flex items-center gap-1.5">
+                  <input v-model.number="nextYearBudget" @change="markDirty" type="number" class="w-24 bg-black border border-badger-gold text-badger-gold font-bold font-mono text-center rounded py-1" />
+                  <span>NTD</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 2027 預期目標規劃 (2027 尚未開始，不顯示進度條) -->
-          <div class="p-4 bg-arc-deep border border-arc-gold/60 rounded-2xl space-y-3 box-glow">
-            <div class="flex justify-between items-center border-b border-arc-border pb-1.5">
-              <span class="hud-font text-xs font-bold text-arc-gold">🎯 2027 年度預期目標規劃 [尚未開始]</span>
-              <span class="text-[10px] hud-font text-arc-dimcyan">STANDBY FOR 2027.01.01</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div class="p-3 bg-arc-panel border border-arc-border rounded-xl space-y-1">
-                <div class="text-arc-dimcyan">2027 預期閱讀目標冊數</div>
-                <div class="flex items-center gap-2 mt-1">
-                  <input v-model.number="nextYearTarget" @change="markDirty" type="number" class="w-24 bg-black border border-arc-gold text-arc-gold font-bold font-mono text-center rounded py-1" />
-                  <span class="text-arc-gold font-bold">冊 / 年</span>
-                </div>
-              </div>
-              <div class="p-3 bg-arc-panel border border-arc-border rounded-xl space-y-1">
-                <div class="text-arc-dimcyan">2027 預期購書預算上限</div>
-                <div class="flex items-center gap-2 mt-1">
-                  <input v-model.number="nextYearBudget" @change="markDirty" type="number" class="w-28 bg-black border border-arc-gold text-arc-gold font-bold font-mono text-center rounded py-1" />
-                  <span class="text-arc-gold font-bold">NTD</span>
-                </div>
-              </div>
-            </div>
-            <p class="text-[11px] text-arc-dimcyan italic text-right">* 2027 年尚未開始，目前僅設定預期目標與預算，待 2027 年正式開始後啟動進度追蹤。</p>
-          </div>
         </div>
 
-        <!-- ==================== 模組 04：條碼入庫 (直通誠品線上) ==================== -->
+        <!-- ==================== 模組 Ⅳ：條碼入箱 (直通誠品線上) ==================== -->
         <div v-if="currentView === 'add'" class="space-y-4">
-          <div class="p-3.5 bg-arc-deep border border-arc-border rounded-xl flex flex-col sm:flex-row items-center gap-2">
-            <span class="text-xs hud-font text-arc-cyan flex-shrink-0">ISBN SCANNER:</span>
+          <div class="p-3.5 bg-[#14110F] border border-badger-border rounded-xl flex flex-col sm:flex-row items-center gap-2">
+            <span class="text-xs font-bold text-badger-gold flex-shrink-0">🔢 ISBN 檢索：</span>
             <input v-model.trim="manualIsbn" placeholder="輸入 13 碼 ISBN..." 
-                   class="bg-black border border-arc-border text-xs px-3 py-2 rounded text-arc-cyan font-mono flex-1 w-full" />
+                   class="bg-black border border-badger-border text-xs px-3 py-2 rounded-lg text-badger-parchment font-mono flex-1 w-full" />
             <div class="flex gap-2 w-full sm:w-auto">
-              <button @click="lookupISBN(manualIsbn)" type="button" class="flex-1 sm:flex-initial bg-arc-cyan text-black font-bold text-xs px-4 py-2 rounded hover:bg-white transition cursor-pointer">
-                檢索帶入
+              <button @click="lookupISBN(manualIsbn)" type="button" class="flex-1 sm:flex-initial bg-badger-gold text-black font-bold text-xs px-4 py-2 rounded-lg hover:bg-amber-400 transition cursor-pointer">
+                查詢帶入
               </button>
-              <button @click="openEslite(manualIsbn)" type="button" class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-3 py-2 rounded transition cursor-pointer">
+              <button @click="openEslite(manualIsbn)" type="button" class="bg-red-700 hover:bg-red-600 text-white font-bold text-xs px-3 py-2 rounded-lg transition cursor-pointer">
                 📖 直通誠品
               </button>
-              <button @click="startScanner" type="button" class="border border-arc-cyan text-arc-cyan text-xs px-3 py-2 rounded hover:bg-arc-cyan/20 transition cursor-pointer">
-                📷 鏡頭
+              <button @click="startScanner" type="button" class="border border-badger-gold text-badger-gold text-xs px-3 py-2 rounded-lg hover:bg-badger-gold/20 transition cursor-pointer">
+                📷 掃碼
               </button>
             </div>
           </div>
 
           <form @submit.prevent="addBook" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div class="sm:col-span-2">
-              <label class="block text-arc-dimcyan mb-1">書籍名稱 *</label>
-              <input v-model.trim="newBook.title" required class="w-full bg-arc-deep border border-arc-border p-2.5 rounded text-white font-bold" />
-            </div>
-            <div>
-              <label class="block text-arc-dimcyan mb-1">作者</label>
-              <input v-model.trim="newBook.author" class="w-full bg-arc-deep border border-arc-border p-2.5 rounded text-white" />
-            </div>
-            <div>
-              <label class="block text-arc-dimcyan mb-1">存放位置</label>
-              <select v-model="newBook.location" class="w-full bg-arc-deep border border-arc-border p-2.5 rounded text-arc-cyan">
-                <option value="在家">📍 老家</option>
-                <option value="在租屋處">🏢 租屋處</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-arc-dimcyan mb-1">書況</label>
-              <select v-model="newBook.type" class="w-full bg-arc-deep border border-arc-border p-2.5 rounded text-arc-cyan">
-                <option value="新">新書</option>
-                <option value="二手">二手</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-arc-dimcyan mb-1">購書出處</label>
-              <input v-model.trim="newBook.source" list="sourceList" placeholder="例如：台中墊腳石、蝦皮" class="w-full bg-arc-deep border border-arc-border p-2.5 rounded text-white" />
-              <datalist id="sourceList">
-                <option v-for="s in allSourceOptions" :key="s" :value="s"></option>
-              </datalist>
-            </div>
-            <div>
-              <label class="block text-arc-dimcyan mb-1">閱讀狀態</label>
-              <select v-model="newBook.readingStatus" class="w-full bg-arc-deep border border-arc-border p-2.5 rounded text-arc-gold">
-                <option value="未讀">待讀</option>
-                <option value="閱讀中">📖 閱讀中</option>
-                <option value="閱讀完畢">✓ 閱讀完畢 (計入2026)</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2 flex items-end justify-end">
-              <button type="submit" class="w-full sm:w-auto bg-arc-cyan hover:bg-white text-black font-bold hud-font px-6 py-2.5 rounded shadow-lg transition cursor-pointer">
-                + COMMIT TO CODEX (連續入庫留在本頁)
-              </button>
-            </div>
-          </form>
-
-          <!-- 連續收錄隊列 -->
-          <div v-if="recentIntake.length > 0" class="pt-4 border-t border-arc-border">
-            <div class="text-[10px] hud-font text-arc-dimcyan mb-2">RECENT COMMITS // 剛剛入庫隊列</div>
-            <div class="space-y-1.5 text-xs font-mono">
-              <div v-for="b in recentIntake" :key="b.id" class="p-2.5 bg-arc-deep border border-emerald-500/40 rounded flex justify-between items-center">
-                <span class="text-white truncate">{{ b.title }} <span class="text-arc-dimcyan">[{{ b.source || '未填' }}]</span></span>
-                <span class="text-emerald-400 font-bold">STORED</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 模組 05：淘書全通路地圖誌 ==================== -->
-        <div v-if="currentView === 'sources'" class="space-y-4">
-          <div class="text-xs text-arc-dimcyan border-b border-arc-border pb-2 flex justify-between">
-            <span>點擊任一購書據點，調閱完整購入書單（全部 {{ sourceGroups.length }} 處通路完整統計）：</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
-            <button v-for="g in sourceGroups" :key="g.name" @click="activeSource = activeSource === g.name ? null : g.name"
-                    :class="activeSource === g.name ? 'bg-arc-cyan text-black font-bold' : 'bg-arc-deep border border-arc-border text-white hover:border-arc-cyan'"
-                    class="p-3 rounded-xl flex justify-between items-center transition cursor-pointer">
-              <span class="truncate">{{ g.name }}</span>
-              <span :class="activeSource === g.name ? 'text-black' : 'text-arc-gold'" class="ml-1.5 font-bold">{{ g.count }}</span>
-            </button>
-          </div>
-          <div v-if="activeSource" class="p-4 bg-arc-deep border border-arc-cyan rounded-xl space-y-2 mt-4 box-glow">
-            <div class="flex justify-between items-center text-xs font-bold text-arc-cyan border-b border-arc-border pb-1.5">
-              <span>據點檔案: {{ activeSource }} ({{ activeSourceBooks.length }} 冊)</span>
-              <button @click="activeSource = null" class="text-gray-400 hover:text-white">✕</button>
-            </div>
-            <div class="divide-y divide-arc-border/30 max-h-56 overflow-y-auto">
-              <div v-for="b in activeSourceBooks" :key="b.id" class="py-2 flex justify-between items-center text-xs">
-                <div>
-                  <span class="text-white font-bold">{{ b.title }}</span>
-                  <span class="text-[10px] text-arc-dimcyan ml-2">({{ b.type }} · {{ b.location }})</span>
-                </div>
-                <button @click="openEslite(b.title)" class="text-red-400 hover:text-white text-[10px] border border-red-500/30 px-2 py-0.5 rounded">誠品</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 模組 06：待購心動願望庫 ==================== -->
-        <div v-if="currentView === 'wishlist'" class="space-y-4 text-xs">
-          <div class="flex justify-between items-center border-b border-arc-border pb-2">
-            <span class="text-arc-dimcyan">待購心動名單，一鍵直通誠品線上查價或轉入藏書庫：</span>
-            <button @click="showAddWish = !showAddWish" class="text-arc-cyan border border-arc-border px-2.5 py-1 rounded hover:bg-arc-cyan/20">+ 隨手記書</button>
-          </div>
-          <div v-if="showAddWish" class="flex gap-2">
-            <input v-model.trim="newWishTitle" placeholder="想買的書名..." class="flex-1 bg-arc-deep border border-arc-border p-2 rounded text-white" />
-            <button @click="addWish" class="bg-purple-600 hover:bg-purple-500 text-white px-4 rounded font-bold">加入</button>
-          </div>
-          <div v-if="wishlistBooks.length === 0" class="py-8 text-center text-arc-dimcyan">願望清單目前為空</div>
-          <div v-else class="divide-y divide-arc-border/30">
-            <div v-for="b in wishlistBooks" :key="b.id" class="py-2.5 flex justify-between items-center">
-              <div>
-                <div class="text-white font-bold text-sm">{{ b.title }}</div>
-                <div class="text-[11px] text-arc-dimcyan">{{ b.author }}</div>
-              </div>
-              <div class="flex gap-2">
-                <button @click="openEslite(b.title)" class="text-red-400 border border-red-500/40 px-2 py-1 rounded text-[10px] hover:bg-red-500/20">📖 誠品查價</button>
-                <button @click="moveToOwned(b)" class="text-emerald-400 border border-emerald-500/40 px-2 py-1 rounded text-[10px] hover:bg-emerald-500/20">✓ 已購入</button>
-                <button @click="deleteBook(b.id)" class="text-gray-500 hover:text-red-400 px-1">✕</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== 模組 07：正在翻閱中 ==================== -->
-        <div v-if="currentView === 'reading'" class="space-y-4 text-xs">
-          <div class="text-arc-dimcyan border-b border-arc-border pb-2">目前標記為「閱讀中」的書籍（標記完畢後將自動計入 2026 年度完讀統計）：</div>
-          <div v-if="currentlyReadingBooks.length === 0" class="py-8 text-center text-arc-dimcyan">目前沒有正在閱讀中的書籍</div>
-          <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div v-for="b in currentlyReadingBooks" :key="b.id" class="p-4 bg-arc-deep border border-arc-gold/60 rounded-xl flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex justify-between text-[10px] text-arc-gold mb-1"><span>READING</span><span>{{ b.location }}</span></div>
-                <h4 class="text-white font-bold text-base">{{ b.title }}</h4>
-                <p class="text-arc-dimcyan mt-0.5">{{ b.author }}</p>
-              </div>
-              <div class="pt-2 border-t border-arc-border/40 flex justify-between items-center">
-                <span class="text-[10px] text-arc-dimcyan">{{ b.source || '未填出處' }}</span>
-                <button @click="markAsFinished(b.id)" class="bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black border border-emerald-500/50 px-3 py-1 rounded font-bold transition">✓ 標記閱讀完畢 (+2026)</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 相機掃碼 Modal -->
-    <div v-if="isScanning" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="bg-arc-panel border-2 border-arc-cyan p-5 max-w-sm w-full rounded-xl space-y-4 text-center box-glow">
-        <div class="flex justify-between items-center text-xs hud-font text-arc-cyan font-bold">
-          <span>// SCANNING ISBN BARCODE</span>
-          <button @click="stopScanner" class="text-gray-400 hover:text-white">✕</button>
-        </div>
-        <div id="reader" class="overflow-hidden bg-black rounded"></div>
-        <button @click="stopScanner" class="w-full bg-arc-cyan text-black font-bold py-2 rounded text-xs hud-font">
-          ABORT SCAN
-        </button>
-      </div>
-    </div>
-
-    <!-- HUD 底部資訊欄 -->
-    <footer class="flex flex-col sm:flex-row items-center justify-between border-t border-arc-border pt-3 text-[10px] hud-font text-arc-dimcyan gap-2">
-      <div>B.O.O.K.-OS // MUBONE BIBLIO-CORE SYSTEM</div>
-      <div class="flex gap-4 items-center">
-        <button @click="saveToCloud" class="hover:text-arc-gold text-arc-cyan">MANUAL SYNC</button>
-        <span>•</span>
-        <button @click="exportData" class="hover:text-arc-cyan">EXPORT JSON</button>
-        <span>•</span>
-        <label class="hover:text-arc-cyan cursor-pointer">
-          IMPORT JSON
-          <input type="file" @change="importData" class="hidden" accept=".json" />
-        </label>
-      </div>
-    </footer>
-
-  </div>
-
-  <script>
-    const BIN_ID = '6aa7e204ffd5d1605304c74c';
-    const MASTER_KEY = '$2a$10$hI4AoENIhqkhP9aaxLhYxO/gtFoOkMK0VCrejCHM2Rr7jN8XoKMDG';
-    const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
-    const LOCAL_KEY = 'mubone_bookshelf_jsonbin_v1';
-    const LIBRARY_KEY = 'mubone_library_history';
-    const EXTRA_2026_KEY = 'mubone_extra_2026_finished';
-    const GOAL_KEY = 'mubone_2027_goal';
-
-    const BASE_SOURCES = ['台中墊腳石', '台南墊腳石', '台中茉莉二手書店', '台南珍寶書坊', '大遠百誠品', '台中中友百貨誠品', '虎尾誠品', '誠品線上', '博客來(線上)', '讀冊(線上)', '書寶(線上)', '蝦皮', '雲林建忠書店', '雲林田納西書店', '麗寶金石堂', '電子書', '舅舅贈送', '學弟贈送', 'Mick贈送'];
-
-    const INITIAL_BOOKS = [
-      {"id":1,"title":"小王子","author":"聖修伯里","publisher":"漫遊者","type":"二手","location":"在家","source":"蝦皮","readingStatus":"閱讀完畢"},
-      {"id":2,"title":"安妮的日記","author":"安妮法蘭克","publisher":"志文出版社","type":"二手","location":"在家","source":"台南珍寶書坊","readingStatus":"未讀"},
-      {"id":6,"title":"變形記","author":"卡夫卡","publisher":"菓子文化","type":"新","location":"在租屋處","source":"雲林田納西書店","readingStatus":"未讀"},
-      {"id":12,"title":"1984","author":"喬治歐維爾","publisher":"漫遊者","type":"新","location":"在家","source":"雲林建忠書店","readingStatus":"閱讀完畢"},
-      {"id":17,"title":"解憂雜貨店","author":"東野圭吾","publisher":"皇冠","type":"新","location":"在家","source":"雲林田納西書店","readingStatus":"閱讀完畢"}
-    ];
-
-    const INITIAL_LIBRARY = [
-      {"id":1791600000001,"title":"翁庭華攝影作品集 : 山城九份","author":"翁庭華","callNo":"957 8666","borrowDate":"2026-10-28","dueDate":"2026-11-18","status":"借閱中","val":600},
-      {"id":1791600000002,"title":"走拍臺灣","author":"謝三泰","callNo":"957.9 8243","borrowDate":"2026-10-28","dueDate":"2026-11-18","status":"借閱中","val":550},
-      {"id":1791600000003,"title":"銀鹽世代-尋找歲月靈光. 1890s-2015 : 臺灣攝影家原作展","author":"蔡昭儀主編","callNo":"957.6 8455","borrowDate":"2026-10-28","dueDate":"2026-11-18","status":"借閱中","val":600}
-    ];
-
-    const PIE_PALETTE = ['#00f0ff', '#ffd000', '#10b981', '#8b5cf6', '#ec4899', '#f97316', '#3b82f6', '#14b8a6', '#eab308', '#a855f7', '#f43f5e', '#22c55e', '#06b6d4', '#6366f1'];
-
-    const { createApp, ref, computed, onMounted } = Vue;
-
-    createApp({
-      setup() {
-        const currentView = ref('landing'); // 預設懸浮核心，點選才展開模組
-        const isSaving = ref(false);
-        const hasUnsavedChanges = ref(false);
-        const isScanning = ref(false);
-        const manualIsbn = ref('');
-        let html5QrCode = null;
-
-        const viewTitleMap = {
-          archive: '01 // 藏書縱覽 CODEX ARCHIVE',
-          library: '02 // 大學圖書館借閱系統',
-          metrics: '03 // 3D 全息投影數據中心',
-          add: '04 // 條碼掃描與新書入庫',
-          sources: '05 // 淘書全通路地圖誌',
-          wishlist: '06 // 待購心動願望庫',
-          reading: '07 // 現正翻閱中清單'
-        };
-
-        // 安全讀取本地陣列
-        const loadSafeArray = (key, fallback) => {
-          try {
-            const raw = localStorage.getItem(key);
-            if (!raw) return JSON.parse(JSON.stringify(fallback));
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-            if (parsed && Array.isArray(parsed.books) && key === LOCAL_KEY) return parsed.books;
-            if (parsed && Array.isArray(parsed.library) && key === LIBRARY_KEY) return parsed.library;
-          } catch (e) {}
-          return JSON.parse(JSON.stringify(fallback));
-        };
-
-        const books = ref(loadSafeArray(LOCAL_KEY, INITIAL_BOOKS));
-        const libraryRecords = ref(loadSafeArray(LIBRARY_KEY, INITIAL_LIBRARY));
-
-        // 2026 基準 74 本 + 動態標記閱讀完畢的新增本數
-        const extra2026Finished = ref(Number(localStorage.getItem(EXTRA_2026_KEY) || 0));
-        const year2026TotalRead = computed(() => 74 + extra2026Finished.value);
-
-        const selectedYear = ref('2026');
-        const nextYearTarget = ref(60);
-        const nextYearBudget = ref(8000);
-        try {
-          const savedGoal = JSON.parse(localStorage.getItem(GOAL_KEY) || 'null');
-          if (savedGoal) {
-            nextYearTarget.value = savedGoal.targetBooks || 60;
-            nextYearBudget.value = savedGoal.budget || 8000;
-          }
-        } catch (e) {}
-
-        const filterLocation = ref('all');
-        const filterRead = ref('all');
-        const searchQuery = ref('');
-        const activeSource = ref(null);
-        const showAddWish = ref(false);
-        const newWishTitle = ref('');
-        const showAddLib = ref(false);
-        const showReturnedHistory = ref(false);
-        const newLib = ref({ title: '', author: '', callNo: '', dueDate: '' });
-
-        const pieMode = ref('source'); // 'source' 或 'status'
-        const newBook = ref({ title: '', author: '', source: '', location: '在家', type: '新', readingStatus: '未讀' });
-        const recentIntake = ref([]);
-
-        const markDirty = () => {
-          hasUnsavedChanges.value = true;
-          localStorage.setItem(LOCAL_KEY, JSON.stringify(books.value));
-          localStorage.setItem(LIBRARY_KEY, JSON.stringify(libraryRecords.value));
-          localStorage.setItem(EXTRA_2026_KEY, String(extra2026Finished.value));
-          localStorage.setItem(GOAL_KEY, JSON.stringify({ targetBooks: nextYearTarget.value, budget: nextYearBudget.value }));
-        };
-
-        const ownedBooks = computed(() => (books.value || []).filter(b => b && b.location !== '願望待購' && b.location !== '售出'));
-        const wishlistBooks = computed(() => (books.value || []).filter(b => b && b.location === '願望待購'));
-        const currentlyReadingBooks = computed(() => ownedBooks.value.filter(b => b.readingStatus === '閱讀中'));
-        const activeLoans = computed(() => (libraryRecords.value || []).filter(r => r && r.status === '借閱中'));
-        const returnedHistory = computed(() => (libraryRecords.value || []).filter(r => r && r.status !== '借閱中'));
-
-        const allSourceOptions = computed(() => {
-          const set = new Set(BASE_SOURCES);
-          ownedBooks.value.forEach(b => { if (b.source && b.source.trim()) set.add(b.source.trim()); });
-          return Array.from(set);
-        });
-
-        const stats = computed(() => ({
-          totalOwned: ownedBooks.value.length,
-          finished: ownedBooks.value.filter(b => b.readingStatus === '閱讀完畢').length,
-          reading: ownedBooks.value.filter(b => b.readingStatus === '閱讀中').length,
-          unread: ownedBooks.value.filter(b => b.readingStatus === '未讀').length,
-          wishlist: wishlistBooks.value.length,
-          usedCount: ownedBooks.value.filter(b => b.type === '二手').length
-        }));
-
-        const totalAssetValue = computed(() => {
-          return ownedBooks.value.reduce((sum, b) => sum + (b.type === '新' ? 380 : 180), 0);
-        });
-
-        // 完整通路統計 (全部算進去，不截斷)
-        const sourceGroups = computed(() => {
-          const map = {};
-          ownedBooks.value.forEach(b => {
-            const s = (b.source || '未填出處').trim();
-            map[s] = (map[s] || 0) + 1;
-          });
-          return Object.entries(map).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
-        });
-
-        const topSourceLocation = computed(() => sourceGroups.value.length > 0 ? sourceGroups.value[0] : { name: '暫無', count: 0 });
-
-        const activeSourceBooks = computed(() => {
-          if (!activeSource.value) return [];
-          return ownedBooks.value.filter(b => ((b.source || '未填出處').trim()) === activeSource.value);
-        });
-
-        // 3D 全息投影圓餅圖切片計算
-        const pieSlices = computed(() => {
-          if (pieMode.value === 'source') {
-            const total = ownedBooks.value.length || 1;
-            return sourceGroups.value.map((g, idx) => ({
-              label: g.name,
-              count: g.count,
-              percent: Math.round((g.count / total) * 100),
-              color: PIE_PALETTE[idx % PIE_PALETTE.length]
-            }));
-          } else {
-            const total = ownedBooks.value.length || 1;
-            const items = [
-              { label: '閱讀完畢', count: stats.value.finished, color: '#10b981' },
-              { label: '閱讀中', count: stats.value.reading, color: '#ffd000' },
-              { label: '待讀積讀', count: stats.value.unread, color: '#00f0ff' }
-            ];
-            return items.map(it => ({
-              ...it,
-              percent: Math.round((it.count / total) * 100)
-            }));
-          }
-        });
-
-        const pieConicGradient = computed(() => {
-          const slices = pieSlices.value;
-          const totalCount = slices.reduce((s, x) => s + x.count, 0);
-          if (totalCount === 0) return 'conic-gradient(#00f0ff 0deg 360deg)';
-          let currentDeg = 0;
-          const stops = slices.map(s => {
-            const deg = (s.count / totalCount) * 360;
-            const start = currentDeg.toFixed(1);
-            const end = (currentDeg + deg).toFixed(1);
-            currentDeg += deg;
-            return `${s.color} ${start}deg ${end}deg`;
-          });
-          return `conic-gradient(${stops.join(', ')})`;
-        });
-
-        // 圖書館統計與領域分析 (100% 防空值崩潰)
-        const libStats = computed(() => {
-          const totalVal = (libraryRecords.value || []).reduce((sum, r) => sum + (Number(r && r.val) || 420), 0);
-          return {
-            totalSavedValue: totalVal,
-            roiPercent: Math.round((totalVal / 20000) * 100),
-            semesterEquivalent: (totalVal / 20000).toFixed(1)
-          };
-        });
-
-        const libCategories = computed(() => {
-          const catMap = {
-            '攝影藝術': { icon: '📷', count: 0 },
-            '電影與劇本': { icon: '🎬', count: 0 },
-            '哲學與思想': { icon: '🏛️', count: 0 },
-            '文學與小說': { icon: '📚', count: 0 },
-            '社會與教育': { icon: '🔍', count: 0 },
-            '動漫與其他': { icon: '🏀', count: 0 }
-          };
-          (libraryRecords.value || []).forEach(r => {
-            if (!r) return;
-            const t = String(r.title || '');
-            const c = String(r.callNo || '');
-            if (t.includes('攝影') || t.includes('影像') || c.startsWith('95')) catMap['攝影藝術'].count++;
-            else if (t.includes('電影') || t.includes('劇本') || c.startsWith('987')) catMap['電影與劇本'].count++;
-            else if (t.includes('哲學') || c.startsWith('1')) catMap['哲學與思想'].count++;
-            else if (t.includes('社會') || t.includes('教育') || c.startsWith('5')) catMap['社會與教育'].count++;
-            else if (t.includes('灌籃高手') || t.includes('動漫') || c.includes('SCO')) catMap['動漫與其他'].count++;
-            else catMap['文學與小說'].count++;
-          });
-          return Object.entries(catMap).map(([name, d]) => ({ name, icon: d.icon, count: d.count })).sort((a, b) => b.count - a.count);
-        });
-
-        const filteredArchiveBooks = computed(() => {
-          return ownedBooks.value.filter(b => {
-            const mLoc = filterLocation.value === 'all' || b.location === filterLocation.value;
-            const mRead = filterRead.value === 'all' || b.readingStatus === filterRead.value;
-            const q = searchQuery.value.toLowerCase().trim();
-            const mQ = !q || String(b.title || '').toLowerCase().includes(q) || String(b.author || '').toLowerCase().includes(q);
-            return mLoc && mRead && mQ;
-          });
-        });
-
-        const locationFilters = [{ label: 'ALL', val: 'all' }, { label: '📍 老家', val: '在家' }, { label: '🏢 租屋處', val: '在租屋處' }];
-        const readFilters = [{ label: 'ALL', val: 'all' }, { label: '✓ 完畢', val: '閱讀完畢' }, { label: '📖 閱讀中', val: '閱讀中' }, { label: '待讀', val: '未讀' }];
-
-        const syncStatusText = computed(() => isSaving.value ? 'SYNCING...' : (hasUnsavedChanges.value ? 'UNSAVED CHANGES' : 'ONLINE'));
-
-        const openView = (v) => { currentView.value = v; };
-
-        const openEslite = (kw) => {
-          const raw = String(kw || '').trim();
-          const clean = raw.replace(/[^0-9X]/gi, '');
-          const query = (clean.length === 10 || clean.length === 13) ? clean : raw;
-          window.open(`https://www.eslite.com/Search?keyword=${encodeURIComponent(query)}`, '_blank');
-        };
-
-        const lookupISBN = async (isbn) => {
-          const clean = String(isbn || '').replace(/[^0-9X]/gi, '').trim();
-          if (!clean) return;
-          openEslite(clean);
-          try {
-            newBook.value.title = '查詢中...';
-            const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${clean}&hl=zh-TW`);
-            const data = await res.json();
-            if (data.items && data.items.length > 0) {
-              const info = data.items[0].volumeInfo || {};
-              newBook.value.title = info.title || '';
-              newBook.value.author = info.authors ? info.authors.join('、') : '';
-            } else {
-              newBook.value.title = '';
-            }
-          } catch (e) {
-            newBook.value.title = '';
-          }
-        };
-
-        const addBook = () => {
-          if (!newBook.value.title) return;
-          const isFinished = newBook.value.readingStatus === '閱讀完畢';
-          const b = {
-            id: Date.now(),
-            title: newBook.value.title,
-            author: newBook.value.author,
-            source: newBook.value.source,
-            location: newBook.value.location,
-            type: newBook.value.type,
-            readingStatus: newBook.value.readingStatus || '未讀'
-          };
-          books.value.unshift(b);
-          recentIntake.value.unshift(b);
-          if (isFinished) {
-            extra2026Finished.value += 1;
-          }
-          markDirty();
-          newBook.value.title = '';
-          newBook.value.author = '';
-          manualIsbn.value = '';
-        };
-
-        // 標記閱讀完畢時，同步更新到 2026 閱讀總數
-        const changeReadingStatus = (book, newStatus) => {
-          const oldStatus = book.readingStatus;
-          book.readingStatus = newStatus;
-          if (oldStatus !== '閱讀完畢' && newStatus === '閱讀完畢') {
-            extra2026Finished.value += 1;
-          } else if (oldStatus === '閱讀完畢' && newStatus !== '閱讀完畢' && extra2026Finished.value > 0) {
-            extra2026Finished.value -= 1;
-          }
-          markDirty();
-        };
-
-        const markAsFinished = (id) => {
-          const b = books.value.find(x => x.id === id);
-          if (b && b.readingStatus !== '閱讀完畢') {
-            b.readingStatus = '閱讀完畢';
-            extra2026Finished.value += 1;
-            markDirty();
-          }
-        };
-
-        const deleteBook = (id) => {
-          if (confirm('確定從書庫移除此書？')) {
-            books.value = books.value.filter(b => b.id !== id);
-            markDirty();
-          }
-        };
-
-        const addLibraryRecord = () => {
-          if (!newLib.value.title) return;
-          libraryRecords.value.unshift({
-            id: Date.now(),
-            title: newLib.value.title,
-            author: newLib.value.author || '',
-            callNo: newLib.value.callNo || '',
-            borrowDate: '2026-11-12',
-            dueDate: newLib.value.dueDate || '2026-12-03',
-            status: '借閱中',
-            val: 450
-          });
-          newLib.value = { title: '', author: '', callNo: '', dueDate: '' };
-          showAddLib.value = false;
-          markDirty();
-        };
-
-        const markAsReturned = (id) => {
-          const r = libraryRecords.value.find(x => x.id === id);
-          if (r && r.status === '借閱中') {
-            r.status = '已歸還';
-            r.returnDate = '2026-11-12';
-            extra2026Finished.value += 1;
-            markDirty();
-          }
-        };
-
-        const copyLibToWishlist = (rec) => {
-          books.value.unshift({
-            id: Date.now(),
-            title: rec.title,
-            author: rec.author || '',
-            source: '圖書館讀過想收藏',
-            location: '願望待購',
-            type: '新',
-            readingStatus: '未讀'
-          });
-          markDirty();
-          alert(`已將《${rec.title}》加入願望清單！`);
-        };
-
-        const addWish = () => {
-          if (!newWishTitle.value) return;
-          books.value.unshift({ id: Date.now(), title: newWishTitle.value, location: '願望待購', type: '新', readingStatus: '未讀' });
-          newWishTitle.value = '';
-          showAddWish.value = false;
-          markDirty();
-        };
-
-        const moveToOwned = (b) => {
-          b.location = '在家';
-          markDirty();
-        };
-
-        const startScanner = async () => {
-          isScanning.value = true;
-          await Vue.nextTick();
-          setTimeout(async () => {
-            try {
-              html5QrCode = new Html5Qrcode("reader");
-              await html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: 240 }, (text) => {
-                stopScanner();
-                lookupISBN(text.trim());
-              }, () => {});
-            } catch (e) { isScanning.value = false; }
-          }, 250);
-        };
-
-        const stopScanner = () => {
-          if (html5QrCode) {
-            html5QrCode.stop().then(() => { html5QrCode.clear(); isScanning.value = false; }).catch(() => { isScanning.value = false; });
-          } else { isScanning.value = false; }
-        };
-
-        const fetchFromCloud = async () => {
-          try {
-            const res = await fetch(`${API_URL}/latest`, { headers: { 'X-Master-Key': MASTER_KEY } });
-            const data = await res.json();
-            if (data && data.record) {
-              if (Array.isArray(data.record.books) && data.record.books.length > 0) {
-                books.value = data.record.books;
-                localStorage.setItem(LOCAL_KEY, JSON.stringify(books.value));
-              }
-              if (Array.isArray(data.record.library) && data.record.library.length > 0) {
-                libraryRecords.value = data.record.library;
-                localStorage.setItem(LIBRARY_KEY, JSON.stringify(libraryRecords.value));
-              }
-            }
-          } catch (e) {}
-        };
-
-        const saveToCloud = async () => {
-          isSaving.value = true;
-          try {
-            await fetch(API_URL, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json', 'X-Master-Key': MASTER_KEY },
-              body: JSON.stringify({ books: books.value, library: libraryRecords.value })
-            });
-            isSaving.value = false;
-            hasUnsavedChanges.value = false;
-            alert('✓ B.O.O.K.-OS // 雲端同步存檔成功！');
-          } catch (e) {
-            isSaving.value = false;
-            alert('⚠️ 雲端同步失敗，已先儲存於本機瀏覽器。');
-          }
-        };
-
-        const exportData = () => {
-          const blob = new Blob([JSON.stringify({ books: books.value, library: libraryRecords.value }, null, 2)], { type: 'application/json' });
-          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'book-os-backup.json'; a.click();
-        };
-
-        const importData = (e) => {
-          const f = e.target.files[0]; if (!f) return;
-          const r = new FileReader();
-          r.onload = (evt) => {
-            try {
-              const d = JSON.parse(evt.target.result);
-              if (Array.isArray(d.books)) books.value = d.books;
-              if (Array.isArray(d.library)) libraryRecords.value = d.library;
-              markDirty();
-            } catch (err) { alert('JSON 格式錯誤'); }
-          };
-          r.readAsText(f);
-        };
-
-        const formatIndex = (n) => n < 10 ? `0${n}` : `${n}`;
-
-        onMounted(() => { fetchFromCloud(); });
-
-        return {
-          currentView, viewTitleMap, openView, isSaving, hasUnsavedChanges, markDirty, isScanning, manualIsbn,
-          year2026TotalRead, extra2026Finished, selectedYear, nextYearTarget, nextYearBudget,
-          stats, totalAssetValue, sourceGroups, topSourceLocation, activeSource, activeSourceBooks, allSourceOptions,
-          pieMode, pieSlices, pieConicGradient,
-          libraryRecords, libStats, libCategories, activeLoans, returnedHistory, showAddLib, showReturnedHistory, newLib, addLibraryRecord, copyLibToWishlist,
-          filteredArchiveBooks, wishlistBooks, currentlyReadingBooks,
-          locationFilters, readFilters, filterLocation, filterRead, searchQuery,
-          showAddWish, newWishTitle, addWish, moveToOwned, newBook, recentIntake,
-          syncStatusText, openEslite, lookupISBN, addBook, changeReadingStatus, markAsFinished, deleteBook,
-          markAsReturned, startScanner, stopScanner, saveToCloud, exportData, importData, formatIndex
-        };
-      }
-    }).mount('#app');
-  </script>
-</body>
-</html>
+              <label class="block text-amber-200/80 mb-1">書籍名稱 *</label>
+              <input v-model.trim="newBook.title" required class="w-full bg-[#14110F
